@@ -1,0 +1,31 @@
+/* =============================================
+   Blur Preview — Stranger Video Reveal System
+   =============================================
+   Clean OmeTV-style blur → reveal UX.
+   Applied ONLY to remote stranger video (#video-peer).
+   Does NOT affect local video, MediaPipe filters, or streams.
+   ============================================= */
+
+/* ── Base blur state ── */
+#video-peer.blur-preview {
+  filter: blur(20px) saturate(0.6);
+  transform: scale(1.06);                /* slight zoom hides blur edges */
+  transition:
+    filter 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: filter, transform;
+}
+
+/* ── Revealed state (class removed = this kicks in) ── */
+#video-peer:not(.blur-preview) {
+  filter: none;
+  transform: scale(1);
+  transition:
+    filter 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ── Prevent blur edges leaking on the container ── */
+.remote-frame {
+  overflow: hidden;
+}

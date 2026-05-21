@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <title>Safety Center — PingChat</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="description" content="PingChat Safety Center. Learn how to stay safe and how we protect our community." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png" />
+  <link href="/css/pingchat-ui.css" rel="stylesheet" />
+  <link href="/css/legal.css" rel="stylesheet" />
+  <link href="/css/auth-modal.css" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ═══ Header ═══ -->
+  <header class="pc-header pc-home-header" id="site-header">
+    <a class="pc-logo" href="/" aria-label="PingChat home">
+      <span class="pc-logo-icon">P</span>
+      <span>PingChat</span>
+    </a>
+
+    <nav class="pc-desktop-nav pc-hide-mobile" aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/about">About</a>
+      <a href="#blog">Blog</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <div class="pc-header-actions">
+      <a class="pc-btn pc-btn--primary pc-btn--sm pc-header-join" id="pc-header-join" href="/signup" hidden>Join Free</a>
+      <a class="pc-header-avatar" id="pc-header-avatar" href="/dashboard" aria-label="Open profile" hidden>
+        <span class="pc-avatar-default" aria-hidden="true"></span>
+      </a>
+      <button class="pc-menu-btn" type="button" aria-label="Open menu" aria-controls="pc-mobile-menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="pc-menu-backdrop" data-menu-close></div>
+  <aside class="pc-mobile-menu" id="pc-mobile-menu" aria-hidden="true">
+    <a class="pc-menu-profile" id="pc-menu-profile" href="/dashboard" hidden>
+      <span class="pc-menu-profile-avatar">
+        <span class="pc-avatar-default" aria-hidden="true"></span>
+      </span>
+      <span class="pc-menu-profile-copy">
+        <strong id="pc-menu-profile-name">Profile</strong>
+        <small>View your profile</small>
+      </span>
+      <span class="pc-menu-chevron" aria-hidden="true">&rsaquo;</span>
+    </a>
+
+    <nav class="pc-menu-list" aria-label="Mobile navigation">
+      <a href="/"><span class="pc-menu-icon" data-icon="home"></span>Home</a>
+      <a href="/about"><span class="pc-menu-icon" data-icon="info"></span>About</a>
+      <a href="#blog"><span class="pc-menu-icon" data-icon="blog"></span>Blog</a>
+      <a href="#faq"><span class="pc-menu-icon" data-icon="faq"></span>FAQ</a>
+      <button class="pc-menu-logout" id="pc-menu-logout" type="button" hidden><span class="pc-menu-icon" data-icon="logout"></span>Logout</button>
+    </nav>
+  </aside>
+
+  <!-- ═══ Legal Hero ═══ -->
+  <section class="legal-hero">
+    <div class="legal-hero-inner">
+      <h1>Safety Center</h1>
+      <p>At PingChat, your safety is our top priority. Learn how to stay safe and how we're working to protect our community.</p>
+    </div>
+  </section>
+
+  <main class="legal-page">
+    <div class="legal-content">
+
+      <!-- Table of Contents -->
+      <aside class="legal-toc">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#stay-safe">Stay Safe Online</a></li>
+          <li><a href="#age">18+ Platform</a></li>
+          <li><a href="#children">Child Safety</a></li>
+          <li><a href="#reporting">Reporting & Blocking</a></li>
+          <li><a href="#moderation">Moderation Systems</a></li>
+          <li><a href="#prohibited">Prohibited Behavior</a></li>
+          <li><a href="#responsibility">User Responsibility</a></li>
+          <li><a href="#commitment">Community Commitment</a></li>
+        </ul>
+      </aside>
+
+      <!-- Stay Safe Online -->
+      <section class="legal-section" id="stay-safe">
+        <h2>Stay Safe Online</h2>
+        <p>When using PingChat, follow these best practices to protect your personal information and safety:</p>
+        
+        <div class="legal-card">
+          <h3>What You Should NOT Share</h3>
+          <ul class="legal-list">
+            <li>Passwords</li>
+            <li>Banking information</li>
+            <li>Home addresses</li>
+            <li>Government identity documents</li>
+            <li>Sensitive personal information</li>
+          </ul>
+        </div>
+        
+        <div class="legal-card">
+          <h3>Smart Chatting Tips</h3>
+          <ul class="legal-list">
+            <li>Be cautious when interacting with strangers online</li>
+            <li>Trust your instincts — if something feels off, end the conversation</li>
+            <li>Use the block feature liberally</li>
+            <li>Report suspicious behavior immediately</li>
+            <li>Keep personal information private</li>
+            <li>Never share your contact information with strangers</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 18+ Platform -->
+      <section class="legal-section" id="age">
+        <h2>18+ Platform</h2>
+        <p>PingChat is strictly intended for users who are at least eighteen (18) years old.</p>
+        
+        <p>Individuals under 18 are prohibited from:</p>
+        <ul class="legal-list">
+          <li>Creating accounts</li>
+          <li>Accessing the Services</li>
+          <li>Participating in conversations</li>
+        </ul>
+        
+        <p>Users are encouraged to immediately report suspected underage users.</p>
+      </section>
+
+      <!-- Child Safety -->
+      <section class="legal-section" id="children">
+        <h2>Child Safety</h2>
+        <div class="legal-card" style="background: linear-gradient(135deg, rgba(52, 199, 89, 0.1) 0%, rgba(79, 143, 216, 0.1) 100%); border-color: var(--pc-ok);">
+          <h3 style="margin-top: 0;">Our Commitment</h3>
+          <p>PingChat maintains a strict zero-tolerance policy regarding:</p>
+          <ul class="legal-list">
+            <li>Child exploitation</li>
+            <li>Grooming</li>
+            <li>Inappropriate conduct involving minors</li>
+            <li>Harmful or illegal activity involving children</li>
+          </ul>
+        </div>
+        
+        <h3>Reporting & Law Enforcement</h3>
+        <p>Any suspected child exploitation or illegal activity involving minors may be reported to relevant legal or law enforcement authorities where required by applicable law.</p>
+        
+        <p><strong>If you suspect a child is being exploited or groomed on PingChat, please report it immediately to:</strong></p>
+        <ul class="legal-list">
+          <li>abuse@yourdomain.com</li>
+          <li>support@yourdomain.com</li>
+          <li>Legal authorities in your jurisdiction</li>
+        </ul>
+      </section>
+
+      <!-- Reporting & Blocking -->
+      <section class="legal-section" id="reporting">
+        <h2>Reporting & Blocking</h2>
+        <p>Users can help maintain community safety by using built-in tools:</p>
+        
+        <div class="legal-card">
+          <h3>Available Tools</h3>
+          <ul class="legal-list">
+            <li><strong>Report features</strong> — Report inappropriate behavior or content</li>
+            <li><strong>Block features</strong> — Prevent users from contacting you</li>
+            <li><strong>Moderation tools</strong> — Control your chat experience</li>
+          </ul>
+        </div>
+        
+        <p>Reported users or content may be temporarily restricted while under moderation review. We take every report seriously and investigate thoroughly.</p>
+      </section>
+
+      <!-- Moderation Systems -->
+      <section class="legal-section" id="moderation">
+        <h2>Moderation Systems</h2>
+        <p>PingChat uses advanced technology to keep our platform safe:</p>
+        
+        <div class="legal-card">
+          <h3>How We Protect You</h3>
+          <ul class="legal-list">
+            <li>AI moderation systems</li>
+            <li>Automated detection technologies</li>
+            <li>Manual moderation review</li>
+            <li>Abuse prevention systems</li>
+            <li>Real-time content filtering</li>
+          </ul>
+        </div>
+        
+        <h3>Moderation Actions</h3>
+        <p>Our moderation systems may:</p>
+        <ul class="legal-list">
+          <li>Issue warnings</li>
+          <li>Disconnect sessions</li>
+          <li>Temporarily restrict accounts</li>
+          <li>Permanently ban users, devices, or IP addresses</li>
+          <li>Report serious violations to law enforcement where applicable</li>
+        </ul>
+      </section>
+
+      <!-- Prohibited Behavior -->
+      <section class="legal-section" id="prohibited">
+        <h2>Prohibited Behavior</h2>
+        <p>The following behaviors are strictly prohibited and will result in immediate action:</p>
+        
+        <ul class="legal-list">
+          <li>Nudity</li>
+          <li>Sexually explicit behavior</li>
+          <li>Harassment or bullying</li>
+          <li>Hate speech or discrimination</li>
+          <li>Threats or violence</li>
+          <li>Scams or spam</li>
+          <li>Impersonation</li>
+          <li>Illegal activity</li>
+          <li>Ban evasion</li>
+          <li>Malicious links or phishing attempts</li>
+        </ul>
+        
+        <div class="legal-highlight">
+          <strong>🚨 Severe Violations:</strong> Child exploitation, grooming, or any illegal activity will be reported to law enforcement immediately.
+        </div>
+      </section>
+
+      <!-- User Responsibility -->
+      <section class="legal-section" id="responsibility">
+        <h2>User Responsibility</h2>
+        <p>While we work hard to keep PingChat safe, your actions matter too. You are responsible for:</p>
+        
+        <ul class="legal-list">
+          <li>Protecting your own personal information</li>
+          <li>Following Community Guidelines</li>
+          <li>Complying with local laws and regulations</li>
+          <li>Using the platform respectfully</li>
+          <li>Reporting concerning behavior</li>
+          <li>Blocking users who make you uncomfortable</li>
+        </ul>
+        
+        <p>Users interact with others at their own risk. PingChat cannot guarantee the behavior of other users or third parties.</p>
+      </section>
+
+      <!-- Community Commitment -->
+      <section class="legal-section" id="commitment">
+        <h2>Community Commitment</h2>
+        <p>PingChat is committed to continuously improving safety and security:</p>
+        
+        <div class="legal-card">
+          <h3>Our Ongoing Work</h3>
+          <ul class="legal-list">
+            <li>Improving moderation systems</li>
+            <li>Enhancing abuse prevention</li>
+            <li>Strengthening community safety</li>
+            <li>Upgrading realtime platform security</li>
+            <li>Training our moderation teams</li>
+            <li>Collaborating with safety organizations</li>
+          </ul>
+        </div>
+        
+        <p>We encourage all users to help us maintain a respectful and safer community environment by reporting violations and following our Community Guidelines.</p>
+      </section>
+
+      <!-- Resources Section -->
+      <section class="legal-section">
+        <h2>Safety Resources</h2>
+        <div class="legal-card">
+          <h3>Need Help?</h3>
+          <p>If you encounter unsafe behavior or have safety concerns, reach out immediately:</p>
+          <div class="legal-contact-list" style="margin-top: 1rem;">
+            <a href="mailto:abuse@yourdomain.com">Report Abuse</a>
+            <a href="mailto:support@yourdomain.com">Contact Support</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer Section -->
+      <section class="legal-footer-section">
+        <div class="legal-updated">
+          <label>Last Updated</label>
+          <time>May 16, 2026</time>
+        </div>
+
+        <div class="legal-contact">
+          <h3>Questions About Safety?</h3>
+          <p>Your safety is our priority. Contact us with any concerns:</p>
+          <div class="legal-contact-list">
+            <a href="mailto:abuse@yourdomain.com">abuse@yourdomain.com</a>
+            <a href="mailto:support@yourdomain.com">support@yourdomain.com</a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ═══ Footer ═══ -->
+  <footer class="pc-footer">
+    <div class="pc-footer-inner">
+      <div class="pc-footer-logo">
+        <div class="pc-footer-logo-icon">P</div>
+        <span>PingChat</span>
+      </div>
+      <div class="pc-footer-content">
+        <nav aria-label="Legal navigation">
+          <a href="/terms">Terms of Service</a>
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/guidelines">Community Guidelines</a>
+          <a href="/safety">Safety Center</a>
+          <a href="/about">About Us</a>
+        </nav>
+        <div class="pc-footer-socials">
+          <a href="https://instagram.com/pingchat" class="pc-footer-social-btn" title="Instagram" aria-label="Follow on Instagram">
+            <img src="/homeicon/instagram.svg" alt="Instagram" />
+          </a>
+          <a href="https://twitter.com/pingchat" class="pc-footer-social-btn" title="X (Twitter)" aria-label="Follow on X">
+            <img src="/homeicon/x.svg" alt="X" />
+          </a>
+          <a href="https://discord.gg/pingchat" class="pc-footer-social-btn" title="Discord" aria-label="Join Discord">
+            <img src="/homeicon/discord.svg" alt="Discord" />
+          </a>
+          <a href="https://tiktok.com/@pingchat" class="pc-footer-social-btn" title="TikTok" aria-label="Follow on TikTok">
+            <img src="/homeicon/tiktok.svg" alt="TikTok" />
+          </a>
+        </div>
+        <div class="pc-footer-copyright">© PingChat 2026. All Rights Reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/pingchat-ui.js"></script>
+  <script src="/js/auth-modal.js"></script>
+</body>
+</html>
+

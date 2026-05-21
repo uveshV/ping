@@ -1,0 +1,434 @@
+/* ═══════════════════════════════════════════════════════════
+   PingChat Profile / Settings — profile-new.css
+   Premium dashboard layout with glassmorphism cards
+   Uses tokens from pingchat-ui.css
+   ═══════════════════════════════════════════════════════════ */
+
+.profile-layout {
+  width: min(var(--pc-max-w), calc(100% - 2rem));
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 1.5rem;
+  padding: 2rem 0;
+  min-height: calc(100dvh - var(--pc-header-h) - 100px);
+}
+
+/* ── Sidebar ─────────────────────────────────────────────── */
+.profile-sidebar {
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Decorative accent top strip */
+.profile-sidebar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--pc-grad-brand);
+  border-radius: var(--pc-r-lg) var(--pc-r-lg) 0 0;
+}
+
+.profile-avatar-section {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.profile-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 1.75rem;
+  font-weight: 800;
+  background: var(--pc-grad-brand);
+  box-shadow: 0 8px 24px var(--pc-brand-glow);
+  flex-shrink: 0;
+  position: relative;
+}
+
+/* Online ring around avatar */
+.profile-avatar::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid var(--pc-ok);
+  opacity: 0.5;
+  animation: pc-pulse 2s ease-in-out infinite;
+}
+
+.profile-name {
+  font-size: 1.25rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.profile-email {
+  font-size: 0.813rem;
+  color: var(--pc-text-secondary);
+  margin-top: 0.125rem;
+}
+
+.profile-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.75rem;
+  color: var(--pc-ok);
+  font-weight: 700;
+  margin-top: 0.25rem;
+}
+
+.profile-status::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--pc-ok);
+  animation: pc-pulse 2s ease-in-out infinite;
+}
+
+.profile-guest-badge {
+  display: inline-flex;
+  padding: 0.125rem 0.5rem;
+  font-size: 0.688rem;
+  font-weight: 700;
+  border-radius: var(--pc-r-pill);
+  color: #fff;
+  background: var(--pc-grad-dark);
+  margin-left: 0.5rem;
+}
+
+/* ── Detail items ────────────────────────────────────────── */
+.profile-details {
+  display: grid;
+  gap: 1rem;
+}
+
+.detail-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.detail-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--pc-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.detail-value {
+  font-size: 0.938rem;
+  font-weight: 600;
+}
+
+/* ── Interest tags ───────────────────────────────────────── */
+.profile-interests {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.profile-interest {
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: var(--pc-r-pill);
+  color: var(--pc-accent);
+  background: rgba(79,140,255,0.1);
+  border: 1px solid rgba(79,140,255,0.2);
+  transition: all var(--pc-dur) var(--pc-ease);
+}
+
+.profile-interest:hover {
+  background: rgba(79,140,255,0.18);
+  border-color: var(--pc-accent);
+}
+
+.settings-item:has(.pc-theme-toggle) {
+  display: none;
+}
+
+/* ── Sidebar actions ─────────────────────────────────────── */
+.profile-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  margin-top: auto;
+}
+
+/* ── Main content ────────────────────────────────────────── */
+.profile-content {
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.profile-section-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--pc-border);
+  margin-bottom: 0.5rem;
+}
+
+/* ── Quick actions ───────────────────────────────────────── */
+.quick-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.quick-action-card {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: center;
+  text-decoration: none;
+  color: var(--pc-text);
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--pc-dur) var(--pc-ease), box-shadow var(--pc-dur) var(--pc-ease);
+}
+
+/* Subtle gradient shine on hover */
+.quick-action-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.03) 100%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--pc-dur) var(--pc-ease);
+}
+
+.quick-action-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--pc-shadow-md);
+}
+
+.quick-action-card:hover::after {
+  opacity: 1;
+}
+
+.quick-action-icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--pc-r-md);
+  font-size: 1.5rem;
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+}
+
+.quick-action-card h3 {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.quick-action-card p {
+  font-size: 0.813rem;
+  color: var(--pc-text-secondary);
+}
+
+/* ── Settings section ────────────────────────────────────── */
+.settings-grid {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.settings-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--pc-r-md);
+  background: var(--pc-surface-alt);
+  border: 1px solid var(--pc-border);
+  transition: border-color var(--pc-dur) var(--pc-ease), background var(--pc-dur) var(--pc-ease);
+}
+
+.settings-item:hover {
+  border-color: var(--pc-border-hover);
+  background: var(--pc-surface);
+}
+
+.settings-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.settings-item-label {
+  font-size: 0.938rem;
+  font-weight: 700;
+}
+
+.settings-item-desc {
+  font-size: 0.75rem;
+  color: var(--pc-text-muted);
+}
+
+/* ── Toggle switch ───────────────────────────────────────── */
+.toggle-switch {
+  position: relative;
+  width: 48px;
+  height: 26px;
+  border: 0;
+  border-radius: var(--pc-r-pill);
+  background: var(--pc-border-hover);
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+  transition: background var(--pc-dur) var(--pc-ease);
+}
+
+.toggle-switch::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  transition: transform var(--pc-dur) var(--pc-ease);
+}
+
+.toggle-switch.active {
+  background: var(--pc-accent);
+  box-shadow: 0 0 12px var(--pc-accent-glow);
+}
+
+.toggle-switch.active::after {
+  transform: translateX(22px);
+}
+
+/* ── Edit profile modal ──────────────────────────────────── */
+.edit-form {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.edit-form textarea {
+  width: 100%;
+  min-height: 80px;
+  padding: 0.75rem 1rem;
+  color: var(--pc-text);
+  background: var(--pc-input-bg);
+  border: 1px solid var(--pc-border-hover);
+  border-radius: var(--pc-r-sm);
+  resize: vertical;
+  font: inherit;
+  outline: none;
+  transition: border-color var(--pc-dur) var(--pc-ease), box-shadow var(--pc-dur) var(--pc-ease);
+}
+
+.edit-form textarea:focus {
+  border-color: var(--pc-accent);
+  box-shadow: 0 0 0 3px var(--pc-accent-glow);
+}
+
+.edit-actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+}
+
+/* ── How it works box ────────────────────────────────────── */
+.how-box {
+  padding: 1.5rem;
+  border-radius: var(--pc-r-md);
+  background: var(--pc-surface-alt);
+  border: 1px solid var(--pc-border);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Left accent */
+.how-box::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--pc-grad-primary);
+}
+
+.how-box h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.how-box-steps {
+  display: grid;
+  gap: 0.625rem;
+  counter-reset: howstep;
+}
+
+.how-box-steps p {
+  counter-increment: howstep;
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  font-size: 0.875rem;
+  color: var(--pc-text-secondary);
+  line-height: 1.5;
+}
+
+.how-box-steps p::before {
+  content: counter(howstep);
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--pc-grad-primary);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 800;
+  box-shadow: 0 4px 10px rgba(14,165,233,0.2);
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 860px) {
+  .profile-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-sidebar::before { display: none; }
+
+  .quick-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-content {
+    padding: 1.25rem 0.5rem;
+  }
+}

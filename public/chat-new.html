@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <title>Text Chat — PingChat</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="description" content="Free anonymous text chat with random strangers on PingChat." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png" />
+  <link href="css/pingchat-ui.css" rel="stylesheet" />
+  <link href="css/text-chat-new.css" rel="stylesheet" />
+  <link href="css/pingchat-media-widgets.css" rel="stylesheet" />
+  <!-- existing component styles needed by chat.js -->
+  <link href="css/premium-rtc.css" rel="stylesheet" />
+  <link href="css/peer-strip-shared.css" rel="stylesheet" />
+  <link href="css/friends.css" rel="stylesheet" />
+  <link href="css/friend-sidebar.css" rel="stylesheet" />
+  <link href="css/profile-drawer.css" rel="stylesheet" />
+  <link href="css/report-modal.css" rel="stylesheet" />
+  <link href="css/history-toggle.css" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ═══ Friend Sidebar (SPA — no page reload) ═══ -->
+  <aside id="friend-sidebar" class="fs-sidebar">
+    <!-- Header -->
+    <div class="fs-header">
+      <a class="pc-logo" href="/" aria-label="PingChat home">
+        <span class="pc-logo-icon">P</span>
+        <span>PingChat</span>
+      </a>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fs-nav">
+      <button class="fs-nav-item active" data-panel="chats" type="button">
+        <img class="fs-nav-icon" src="/sidebar/chats.svg" alt="Chats" /><span>Chats</span>
+        <span class="fs-badge" id="fs-chats-badge"></span>
+      </button>
+      <button class="fs-nav-item" data-panel="friends" type="button">
+        <img class="fs-nav-icon" src="/sidebar/Friends.svg" alt="Friends" /><span>Friends</span>
+        <span class="fs-badge" id="fs-friends-badge"></span>
+      </button>
+      <button class="fs-nav-item" data-panel="requests" type="button">
+        <img class="fs-nav-icon" src="/sidebar/Request.svg" alt="Requests" /><span>Requests</span>
+        <span class="fs-badge" id="fs-requests-badge"></span>
+      </button>
+      <button class="fs-nav-item" data-panel="text-chat-history" type="button">
+        <img class="fs-nav-icon" src="/sidebar/text-chat.svg" alt="Text Chat" /><span>Text Chat</span>
+      </button>
+      <button class="fs-nav-item active-page" data-panel="video-chat-history" type="button">
+        <img class="fs-nav-icon" src="/sidebar/video chat.svg" alt="Video Chat" /><span>Video Chat</span>
+      </button>
+      <div class="fs-nav-divider"></div>
+      <button class="fs-nav-item" data-panel="favorites" type="button">
+        <img class="fs-nav-icon" src="/sidebar/favorite.svg" alt="Favorites" /><span>Favorites</span>
+      </button>
+    </nav>
+
+    <!-- Content Panels -->
+    <div id="fs-panel-friends" class="fs-panel">
+      <div class="fs-panel-list"></div>
+    </div>
+    <div id="fs-panel-requests" class="fs-panel">
+      <div class="fs-panel-list"></div>
+    </div>
+
+    <!-- Text Chat History Panel -->
+    <div id="fs-panel-text-chat-history" class="fs-panel">
+      <div class="fs-panel-header">Text Chat History</div>
+      <div class="fs-panel-list" id="fs-text-chat-list"></div>
+    </div>
+
+    <!-- Video Chat History Panel -->
+    <div id="fs-panel-video-chat-history" class="fs-panel">
+      <div class="fs-panel-header">Video Chat History</div>
+      <div class="fs-panel-list" id="fs-video-chat-list"></div>
+    </div>
+
+    <!-- Recent Chats (default view) -->
+    <div class="fs-recent">
+      <div class="fs-recent-header">
+        <span>RECENT CHATS</span>
+        <button class="fs-recent-add" type="button" title="New chat">+</button>
+      </div>
+      <div id="fs-recent-list" class="fs-recent-list"></div>
+    </div>
+
+    <!-- Upgrade -->
+    <div class="fs-upgrade">
+      <button class="fs-upgrade-btn" type="button">
+        <span>👑</span>
+        <div>
+          <div class="fs-upgrade-title">Upgrade to Premium</div>
+          <div class="fs-upgrade-desc">Unlock all features and more!</div>
+        </div>
+        <span class="fs-upgrade-arrow">›</span>
+      </button>
+    </div>
+
+    <!-- Chat Panel (slides over sidebar) -->
+    <div id="fs-chat-panel" class="fs-chat-panel">
+      <div class="fs-chat-header">
+        <button class="fs-chat-back" type="button" aria-label="Back">‹</button>
+        <div class="fs-card-avatar"><span>?</span></div>
+        <div class="fs-chat-header-info">
+          <div class="fs-chat-header-name">Friend</div>
+          <div class="fs-chat-header-status">Offline</div>
+        </div>
+        <div class="fs-chat-header-actions">
+          <button class="fs-action-btn fs-action-add" id="fs-chat-add-friend" type="button" title="Add Friend">+
+            Add</button>
+          <button class="fs-action-btn fs-action-block" id="fs-chat-block-user" type="button"
+            title="Block User">🚫</button>
+        </div>
+      </div>
+
+      <!-- User Details Card -->
+      <div id="fs-chat-user-details" class="fs-chat-user-details">
+        <div class="fs-user-detail-row">
+          <span class="fs-detail-label">Username</span>
+          <span class="fs-detail-value" id="fs-detail-username">—</span>
+        </div>
+        <div class="fs-user-detail-row">
+          <span class="fs-detail-label">Gender</span>
+          <span class="fs-detail-value" id="fs-detail-gender">—</span>
+        </div>
+        <div class="fs-user-detail-row">
+          <span class="fs-detail-label">Country</span>
+          <span class="fs-detail-value" id="fs-detail-country">—</span>
+        </div>
+        <div class="fs-user-detail-row">
+          <span class="fs-detail-label">Status</span>
+          <span class="fs-detail-value" id="fs-detail-status">—</span>
+        </div>
+      </div>
+
+      <div class="fs-chat-messages"></div>
+      <div class="fs-chat-input">
+        <input type="text" placeholder="Type a message..." autocomplete="off" />
+        <button class="fs-chat-send-btn" type="button" aria-label="Send">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Sidebar backdrop (mobile) -->
+  <div id="fs-backdrop" class="fs-backdrop"></div>
+
+  <!-- Toast -->
+  <div id="fs-toast" class="fs-toast"></div>
+
+  <div id="main" class="tc-shell">
+
+    <!-- ═══ Top Bar ═══ -->
+    <div id="top-bar" class="tc-topbar">
+      <button id="fs-mobile-toggle" class="fs-mobile-toggle" type="button" aria-label="Friends menu">☰</button>
+      <a class="pc-logo" href="/" aria-label="PingChat home">
+        <span class="pc-logo-icon">P</span>
+        <span>PingChat</span>
+      </a>
+      <div class="tc-topbar-actions">
+        <button class="pc-header-avatar" id="pc-header-avatar" type="button" aria-label="Open profile"
+          onclick="PingProfile.open()" title="My profile">
+          <span class="pc-avatar-default" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ═══ Message Area ═══ -->
+    <div id="message-area" class="tc-messages-wrap">
+
+
+
+      <!-- Start chat card -->
+      <div id="start-chat-card" class="start-chat-card tc-start-card hidden">
+        <h3>Start Chat</h3>
+        <p>Disconnected. Press start to rejoin chat.</p>
+        <label class="tc-matching-label matching-field-label" for="matching-gender">Gender</label>
+        <select id="matching-gender" class="tc-matching-select matching-select">
+          <option value="everyone">Everyone</option>
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+        </select>
+        <label class="tc-matching-label matching-field-label" for="matching-country">Country</label>
+        <select id="matching-country" class="tc-matching-select matching-select">
+          <option value="any">Any country</option>
+        </select>
+        <label class="tc-matching-label matching-field-label" for="matching-interests">Interests</label>
+        <div class="unified-interest-box">
+          <div id="selected-interest-chips" class="unified-chips-area"></div>
+          <input id="matching-interests" class="unified-interest-input start-chat-interest-input" type="text" placeholder="Add your interests" autocomplete="off" />
+          <div class="unified-interest-divider"></div>
+          <div id="suggested-interest-chips" class="unified-chips-area suggestions-area"></div>
+        </div>
+        <button id="start-chat-card-btn" class="pc-btn pc-btn--primary pc-btn--block button">Start Chat</button>
+        <button class="pc-btn pc-btn--ghost pc-btn--block button start-chat-upgrade-btn" style="margin-top:0.5rem;">♛ Unlock All Features</button>
+      </div>
+
+      <!-- Peer overlay -->
+      <div id="text-peer-overlay" class="tc-peer-info text-peer-overlay text-peer-strip hidden">
+        <div class="text-peer-strip__identity">
+          <span id="text-peer-flag" class="peer-strip-flag-slot"></span>
+          <span id="text-peer-country" class="text-peer-strip__place"></span>
+        </div>
+        <div class="text-peer-strip__actions">
+          <button id="text-add-friend-btn" class="add-friend-btn add-friend-btn--strip pc-premium-add" type="button"
+            style="display:none;">+ Add Friend</button>
+          <button id="text-flag-btn" class="pc-premium-report text-peer-report" type="button" title="Report or block">
+            <svg class="pc-premium-report__svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+              xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M6 21V5a1 1 0 0 1 1-1h1v17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M8 5h11l-3 4 3 4H8V5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"
+                fill="currentColor" fill-opacity="0.18"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Messages -->
+      <div id="messages" class="tc-messages"></div>
+      <div id="typing" style="display:none" class="tc-typing message">Stranger is typing...</div>
+    </div>
+
+    <!-- ═══ Input Area ═══ -->
+    <div id="input-area" class="tc-input-bar">
+      <button class="button pc-btn pc-btn--ghost pc-btn--sm" id="skip-btn">Skip<span>Esc</span></button>
+      <button class="button pc-btn pc-btn--ghost pc-btn--sm" id="resume-btn" style="display:none;">Resume</button>
+      <button class="button pc-btn pc-btn--ghost pc-btn--sm" id="reconnect-btn">Reconnect</button>
+      <button class="button pc-btn pc-btn--ghost pc-btn--sm" id="next-btn">Next</button>
+      <button class="button pc-btn pc-btn--primary pc-btn--sm" id="pause-btn">Start</button>
+      <button class="button pc-btn pc-btn--ghost pc-btn--sm" id="voice-btn">Voice</button>
+      
+      <div class="tc-input-wrapper">
+        <input type="text" id="message-input" class="pc-input" placeholder="Type a message..." autocomplete="off" />
+        <div class="tc-input-actions">
+          <button id="gif-btn" class="tc-icon-btn tc-gif-icon">GIF</button>
+          <button id="emoji-btn" class="tc-icon-btn tc-emoji-icon" title="Emoji">
+            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><line x1="9" y1="9" x2="9.01" y2="9"></line><line x1="15" y1="9" x2="15.01" y2="9"></line></svg>
+          </button>
+          <div class="tc-input-divider"></div>
+          <button id="send-btn" class="tc-icon-btn tc-send-icon" title="Send">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ Match Controls (mobile) ═══ -->
+    <div class="match-controls tc-match-controls">
+      <button id="skip-match-btn" class="match-extra">Skip</button>
+      <button id="pause-match-btn" class="match-extra">Stop</button>
+      <button id="reconnect-match-btn" class="match-extra">Reconnect</button>
+    </div>
+
+    <!-- ═══ Side Actions ═══ -->
+    <div class="side-actions tc-side-actions">
+      <button id="side-report-btn" title="Report">🏴</button>
+      <button id="side-gender-btn" title="Gender Filter">⚥</button>
+      <button id="side-country-btn" title="Country Filter">🌍</button>
+    </div>
+
+
+  </div>
+
+  <!-- ═══ Settings Modal ═══ -->
+  <div id="settings-modal" class="rtc-modal">
+    <div class="rtc-modal-content" style="background:var(--pc-surface);border:1px solid var(--pc-border-hover);border-radius:var(--pc-r-lg);">
+      <h3>Settings</h3>
+      <div class="rtc-item"><span>Camera On/Off</span><button class="rtc-chip pc-btn pc-btn--ghost pc-btn--sm" id="camera-toggle-btn">Toggle</button></div>
+      <div class="rtc-item"><span>Mic On/Off</span><button class="rtc-chip pc-btn pc-btn--ghost pc-btn--sm" id="mic-toggle-btn">Toggle</button></div>
+      <div class="rtc-item"><span>Audio On/Off</span><button class="rtc-chip pc-btn pc-btn--ghost pc-btn--sm" id="audio-toggle-btn">Toggle</button></div>
+      <div class="rtc-item"><span>Chat Settings</span><button class="rtc-chip pc-btn pc-btn--ghost pc-btn--sm" id="chat-settings-btn">Open</button></div>
+      <div class="rtc-item"><span>Unlock All Features</span><button class="rtc-chip pc-btn pc-btn--primary pc-btn--sm" id="unlock-btn">Premium</button></div>
+    </div>
+  </div>
+
+  <!-- ═══ Feedback Modal ═══ -->
+  <div id="feedbackModal" class="modal" style="display:none;">
+    <div class="modal-content" style="background:var(--pc-surface);border:1px solid var(--pc-border-hover);border-radius:var(--pc-r-lg);padding:1.5rem;">
+      <span class="close">&times;</span>
+      <h2>Provide Feedback</h2>
+      <form id="feedbackForm">
+        <textarea id="feedbackText" rows="6" class="pc-input" style="min-height:120px;resize:vertical;" placeholder="Your feedback..." required></textarea>
+        <input type="submit" class="pc-btn pc-btn--primary pc-btn--block" id="submit-btn" value="Submit" style="margin-top:0.75rem;" />
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Auth check
+    (function() {
+      const sessionId = localStorage.getItem('sessionId') || sessionStorage.getItem('sessionId');
+      if (!sessionId) {
+        window.location.href = '/login?' + new URLSearchParams({ redirect: '/chat' });
+      }
+    })();
+  </script>
+  <script src="./js/pingchat-ui.js"></script>
+  <script src="./js/social-widgets.js"></script>
+  <script src="./js/friends-history.js"></script>
+  <script src="./js/friends-sidebar.js"></script>
+  <script src="./js/profile-drawer.js"></script>
+  <script defer src="./js/main.js"></script>
+  <script src="./js/reportModal.js"></script>
+  <script src="./js/history-toggle.js"></script>
+  <script defer src="./js/chat.js" type="module"></script>
+</body>
+</html>

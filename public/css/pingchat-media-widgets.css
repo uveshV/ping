@@ -1,0 +1,223 @@
+/* PingChat — Emoji / GIF popups & live reactions (shared) */
+
+.pc-gif-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10040;
+  background: rgba(8, 12, 20, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: max(12px, env(safe-area-inset-bottom));
+}
+
+@media (min-width: 520px) {
+  .pc-gif-backdrop {
+    align-items: center;
+    padding: 24px;
+  }
+}
+
+.pc-gif-modal {
+  width: min(420px, 100%);
+  max-height: min(72dvh, 520px);
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--pc-r-lg, 16px);
+  background: var(--pc-surface, #fff);
+  border: 1px solid var(--pc-border-hover, #e2eaf3);
+  box-shadow: var(--pc-shadow-lg, 0 16px 48px rgba(0, 0, 0, 0.18));
+  overflow: hidden;
+}
+
+.pc-gif-head {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--pc-border, #e8eef5);
+}
+
+.pc-gif-search {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: var(--pc-r-sm, 10px);
+  border: 1px solid var(--pc-border-hover, #dce4ee);
+  background: var(--pc-input-bg, #f6f8fc);
+  color: var(--pc-text, #1d2939);
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.pc-gif-close {
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--pc-text-secondary, #5c6b7a);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.pc-gif-close:hover {
+  background: var(--pc-surface-alt, #eef2f7);
+}
+
+.pc-gif-grid-wrap {
+  flex: 1;
+  min-height: 180px;
+  overflow: auto;
+  padding: 10px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.pc-gif-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+@media (min-width: 380px) {
+  .pc-gif-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.pc-gif-tile {
+  position: relative;
+  aspect-ratio: 1;
+  border: 0;
+  padding: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--pc-bg-elevated, #0d111c);
+}
+
+.pc-gif-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pc-gif-tile:focus-visible {
+  outline: 2px solid var(--pc-accent, #4f8fd8);
+  outline-offset: 2px;
+}
+
+.pc-gif-empty,
+.pc-gif-loading {
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--pc-text-muted, #8997a8);
+  font-size: 0.875rem;
+}
+
+.pc-emoji-anchor-wrap {
+  position: fixed;
+  z-index: 10045;
+  pointer-events: none;
+}
+
+.pc-emoji-anchor-wrap em-emoji-picker {
+  pointer-events: auto;
+}
+
+.pc-reaction-tray {
+  position: fixed;
+  z-index: 10050;
+  display: flex;
+  gap: 4px;
+  padding: 8px 10px;
+  border-radius: 999px;
+  background: rgba(13, 17, 28, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.pc-reaction-tray-btn {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+
+.pc-reaction-tray-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: scale(1.08);
+}
+
+.reaction-float-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 55;
+  overflow: hidden;
+}
+
+/* Hits must never pass to floats (parent is none but children defaulted to auto) */
+.reaction-float-layer * {
+  pointer-events: none;
+}
+
+@keyframes pcReactionFloat {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.65);
+  }
+  12% {
+    opacity: 1;
+    transform: translate3d(var(--pc-rx, 0), -24px, 0) scale(1.08);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(var(--pc-rx, 0) * 1.4), -140px, 0) scale(1.12);
+  }
+}
+
+.pc-float-reaction {
+  position: absolute;
+  left: var(--pc-left, 50%);
+  bottom: 18%;
+  font-size: clamp(2rem, 7vw, 3.25rem);
+  line-height: 1;
+  animation: pcReactionFloat 2.15s ease-out forwards;
+  filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.4));
+  contain: layout style paint;
+}
+
+/* Video page: mobile reactions nav label */
+.nav-reactions-btn .nav-reactions-label {
+  font-size: 1.15rem;
+  line-height: 1;
+  display: block;
+}
+
+.nav-reactions-btn .nav-reactions-text {
+  display: block;
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.82);
+  margin-top: 2px;
+}
+
+.desk-reaction-emoji {
+  font-size: 1.1rem;
+  line-height: 1;
+}

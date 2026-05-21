@@ -1,0 +1,444 @@
+/* ═══════════════════════════════════════════════════════════
+   PingChat Auth Modal — Omegle-style onboarding
+   Clean centered popup with 18+ confirmation flow
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Backdrop overlay ─────────────────────────────────────── */
+.auth-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.auth-modal-backdrop.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ── Main auth modal card ─────────────────────────────────── */
+.auth-modal-card {
+  width: 100%;
+  max-width: 420px;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow:
+    0 24px 80px rgba(0, 0, 0, 0.15),
+    0 4px 16px rgba(0, 0, 0, 0.06);
+  padding: 2.5rem 2rem 2rem;
+  text-align: center;
+  transform: translateY(20px) scale(0.96);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.auth-modal-backdrop.active .auth-modal-card {
+  transform: translateY(0) scale(1);
+}
+
+/* Close button */
+.auth-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: #f1f5f9;
+  color: #64748b;
+  border-radius: 50%;
+  font-size: 18px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+
+.auth-modal-close:hover {
+  background: #e2e8f0;
+  color: #1e293b;
+  transform: scale(1.1);
+}
+
+/* ── Logo section ─────────────────────────────────────────── */
+.auth-modal-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.auth-modal-logo-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+  color: #fff;
+  background: #4f8fd8;
+  box-shadow: 0 6px 20px rgba(79, 143, 216, 0.3);
+  font-size: 1.35rem;
+  font-weight: 900;
+}
+
+.auth-modal-logo-text {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #1d2939;
+  letter-spacing: -0.01em;
+}
+
+.auth-modal-subtitle {
+  color: #64748b;
+  font-size: 0.938rem;
+  margin-bottom: 1.75rem;
+  line-height: 1.5;
+}
+
+/* ── Auth buttons ─────────────────────────────────────────── */
+.auth-modal-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 1.5rem;
+}
+
+.auth-modal-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 50px;
+  padding: 0 1.25rem;
+  border: none;
+  border-radius: 12px;
+  font-size: 0.975rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  position: relative;
+}
+
+.auth-modal-btn:hover {
+  transform: translateY(-1px);
+}
+
+.auth-modal-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.auth-modal-btn-icon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-modal-btn-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Google */
+.auth-modal-btn--google {
+  background: #ffffff;
+  color: #3c4043;
+  border: 1.5px solid #dadce0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.auth-modal-btn--google:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border-color: #c4c7cc;
+}
+
+/* Apple */
+.auth-modal-btn--apple {
+  background: #000000;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.auth-modal-btn--apple:hover {
+  filter: brightness(1.15);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+/* Facebook */
+.auth-modal-btn--facebook {
+  background: #1877F2;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(24, 119, 242, 0.3);
+}
+
+.auth-modal-btn--facebook:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 4px 14px rgba(24, 119, 242, 0.35);
+}
+
+/* Guest */
+.auth-modal-btn--guest {
+  background: #f1f5f9;
+  color: #475569;
+  border: 1.5px solid #e2e8f0;
+}
+
+.auth-modal-btn--guest:hover {
+  background: #e8eef6;
+  border-color: #cbd5e1;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+/* ── Divider ──────────────────────────────────────────────── */
+.auth-modal-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 1.25rem;
+  color: #94a3b8;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.auth-modal-divider::before,
+.auth-modal-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #e2e8f0;
+}
+
+/* ── Bottom section (18+ checkbox, terms) ─────────────────── */
+.auth-modal-bottom {
+  border-top: 1px solid #f1f5f9;
+  padding-top: 1.25rem;
+}
+
+.auth-modal-checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  text-align: left;
+  cursor: pointer;
+  margin-bottom: 0;
+}
+
+.auth-modal-checkbox {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  margin-top: 1px;
+  accent-color: #4f8fd8;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.auth-modal-checkbox-label {
+  font-size: 0.813rem;
+  color: #64748b;
+  line-height: 1.5;
+  user-select: none;
+}
+
+.auth-modal-checkbox-label a {
+  color: #4f8fd8;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.auth-modal-checkbox-label a:hover {
+  color: #3577bf;
+  text-decoration: underline;
+}
+
+/* ── Confirmation popup (Omegle-style) ────────────────────── */
+.auth-confirm-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.auth-confirm-backdrop.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.auth-confirm-card {
+  width: 100%;
+  max-width: 400px;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.18),
+    0 4px 16px rgba(0, 0, 0, 0.08);
+  padding: 2rem 1.75rem 1.5rem;
+  text-align: center;
+  transform: translateY(16px) scale(0.95);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.auth-confirm-backdrop.active .auth-confirm-card {
+  transform: translateY(0) scale(1);
+}
+
+.auth-confirm-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.auth-confirm-logo-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  color: #fff;
+  background: #4f8fd8;
+  font-size: 1.05rem;
+  font-weight: 900;
+}
+
+.auth-confirm-logo-text {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #1d2939;
+}
+
+.auth-confirm-text {
+  font-size: 0.938rem;
+  color: #475569;
+  line-height: 1.55;
+  margin-bottom: 12px;
+}
+
+.auth-confirm-terms {
+  font-size: 0.813rem;
+  color: #94a3b8;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.auth-confirm-terms a {
+  color: #4f8fd8;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.auth-confirm-terms a:hover {
+  text-decoration: underline;
+}
+
+.auth-confirm-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.auth-confirm-btn {
+  flex: 1;
+  min-height: 46px;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.938rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s, filter 0.2s, box-shadow 0.2s;
+}
+
+.auth-confirm-btn:hover {
+  transform: translateY(-1px);
+}
+
+.auth-confirm-btn:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.auth-confirm-btn--disagree {
+  background: #f1f5f9;
+  color: #64748b;
+  border: 1.5px solid #e2e8f0;
+}
+
+.auth-confirm-btn--disagree:hover {
+  background: #e8eef6;
+}
+
+.auth-confirm-btn--agree {
+  background: #4f8fd8;
+  color: #ffffff;
+  box-shadow: 0 4px 16px rgba(79, 143, 216, 0.3);
+}
+
+.auth-confirm-btn--agree:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 6px 20px rgba(79, 143, 216, 0.35);
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .auth-modal-card {
+    padding: 2rem 1.5rem 1.5rem;
+    border-radius: 16px;
+    max-width: 100%;
+  }
+
+  .auth-modal-logo-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 1.15rem;
+  }
+
+  .auth-modal-logo-text {
+    font-size: 1.5rem;
+  }
+
+  .auth-modal-subtitle {
+    font-size: 0.875rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .auth-modal-btn {
+    min-height: 46px;
+    font-size: 0.9rem;
+  }
+
+  .auth-confirm-card {
+    padding: 1.75rem 1.25rem 1.25rem;
+  }
+
+  .auth-confirm-actions {
+    flex-direction: column;
+    gap: 8px;
+  }
+}

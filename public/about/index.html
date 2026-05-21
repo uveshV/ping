@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <title>About Us — PingChat</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="description" content="Learn about PingChat. Our mission, values, and commitment to safe, respectful communication." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png" />
+  <link href="/css/pingchat-ui.css" rel="stylesheet" />
+  <link href="/css/legal.css" rel="stylesheet" />
+  <link href="/css/auth-modal.css" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ═══ Header ═══ -->
+  <header class="pc-header pc-home-header" id="site-header">
+    <a class="pc-logo" href="/" aria-label="PingChat home">
+      <span class="pc-logo-icon">P</span>
+      <span>PingChat</span>
+    </a>
+
+    <nav class="pc-desktop-nav pc-hide-mobile" aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/about" class="active">About</a>
+      <a href="/blogs">Blog</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <div class="pc-header-actions">
+      <a class="pc-btn pc-btn--primary pc-btn--sm pc-header-join" id="pc-header-join" href="/signup" hidden>Join Free</a>
+      <a class="pc-header-avatar" id="pc-header-avatar" href="/dashboard" aria-label="Open profile" hidden>
+        <span class="pc-avatar-default" aria-hidden="true"></span>
+      </a>
+      <button class="pc-menu-btn" type="button" aria-label="Open menu" aria-controls="pc-mobile-menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="pc-menu-backdrop" data-menu-close></div>
+  <aside class="pc-mobile-menu" id="pc-mobile-menu" aria-hidden="true">
+    <a class="pc-menu-profile" id="pc-menu-profile" href="/dashboard" hidden>
+      <span class="pc-menu-profile-avatar">
+        <span class="pc-avatar-default" aria-hidden="true"></span>
+      </span>
+      <span class="pc-menu-profile-copy">
+        <strong id="pc-menu-profile-name">Profile</strong>
+        <small>View your profile</small>
+      </span>
+      <span class="pc-menu-chevron" aria-hidden="true">&rsaquo;</span>
+    </a>
+
+    <nav class="pc-menu-list" aria-label="Mobile navigation">
+      <a href="/"><span class="pc-menu-icon" data-icon="home"></span>Home</a>
+      <a href="/about"><span class="pc-menu-icon" data-icon="info"></span>About</a>
+      <a href="/blogs"><span class="pc-menu-icon" data-icon="blog"></span>Blog</a>
+      <a href="#faq"><span class="pc-menu-icon" data-icon="faq"></span>FAQ</a>
+      <button class="pc-menu-logout" id="pc-menu-logout" type="button" hidden><span class="pc-menu-icon" data-icon="logout"></span>Logout</button>
+    </nav>
+  </aside>
+
+  <!-- ═══ Legal Hero ═══ -->
+  <section class="legal-hero">
+    <div class="legal-hero-inner">
+      <h1>About PingChat</h1>
+      <p>We're building a modern, safe, and community-focused platform for realtime connections around the world.</p>
+    </div>
+  </section>
+
+  <main class="legal-page">
+    <div class="legal-content">
+
+      <!-- Table of Contents -->
+      <aside class="legal-toc">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#welcome">Welcome</a></li>
+          <li><a href="#mission">Our Mission</a></li>
+          <li><a href="#values">Our Values</a></li>
+          <li><a href="#safety">Community & Safety</a></li>
+          <li><a href="#responsible">Responsible Use</a></li>
+          <li><a href="#availability">Platform Availability</a></li>
+        </ul>
+      </aside>
+
+      <!-- Welcome -->
+      <section class="legal-section" id="welcome">
+        <h2>Welcome to PingChat</h2>
+        <p>PingChat is a realtime communication platform designed to help people connect instantly through video chat and text chat experiences in a modern, interactive, and community-focused environment.</p>
+        
+        <h3>What We Do</h3>
+        <p>Our platform allows users to:</p>
+        <ul class="legal-list">
+          <li>Meet new people instantly</li>
+          <li>Participate in realtime conversations</li>
+          <li>Build friendships</li>
+          <li>Communicate safely and respectfully</li>
+          <li>Connect with people worldwide</li>
+        </ul>
+
+        <h3>Our Technology</h3>
+        <p>PingChat combines:</p>
+        <ul class="legal-list">
+          <li>Realtime video communication</li>
+          <li>Text chat systems</li>
+          <li>Advanced moderation tools</li>
+          <li>Robust safety systems</li>
+          <li>User reporting systems</li>
+          <li>Modern responsive technology</li>
+        </ul>
+        
+        <p>...to provide a fast and engaging user experience.</p>
+      </section>
+
+      <!-- Our Mission -->
+      <section class="legal-section" id="mission">
+        <h2>Our Mission</h2>
+        <div class="legal-card">
+          <h3 style="margin-top: 0;">Connecting People Safely</h3>
+          <p>Our mission is to provide a secure and user-friendly communication platform that encourages respectful interactions and meaningful conversations while prioritizing community safety.</p>
+        </div>
+        
+        <h3>Continuous Improvement</h3>
+        <p>We continuously work to improve:</p>
+        <ul class="legal-list">
+          <li>Platform performance and reliability</li>
+          <li>Moderation systems and effectiveness</li>
+          <li>Realtime communication quality</li>
+          <li>Abuse prevention systems</li>
+          <li>User safety tools and features</li>
+        </ul>
+      </section>
+
+      <!-- Our Values -->
+      <section class="legal-section" id="values">
+        <h2>Our Values</h2>
+        
+        <div class="legal-card">
+          <h3>Safety First</h3>
+          <p>We believe every interaction should be safe, respectful, and positive. Safety is not an afterthought — it's at the core of everything we build.</p>
+        </div>
+
+        <div class="legal-card">
+          <h3>Community Respect</h3>
+          <p>We foster a global community where people from all backgrounds and cultures can connect respectfully. Discrimination, harassment, and hate have no place on PingChat.</p>
+        </div>
+
+        <div class="legal-card">
+          <h3>User Privacy</h3>
+          <p>We believe you should have control over your personal information. We're transparent about what data we collect and how we use it.</p>
+        </div>
+
+        <div class="legal-card">
+          <h3>Accessibility</h3>
+          <p>PingChat should be accessible to everyone. We're committed to creating a platform that works for all users, regardless of their technical skills or abilities.</p>
+        </div>
+
+        <div class="legal-card">
+          <h3>Innovation</h3>
+          <p>We continuously innovate to improve our platform. Technology evolves, and so do we — always with safety and user experience in mind.</p>
+        </div>
+      </section>
+
+      <!-- Community & Safety -->
+      <section class="legal-section" id="safety">
+        <h2>Community & Safety</h2>
+        <p>Community safety is one of our highest priorities.</p>
+        
+        <h3>Our Approach</h3>
+        <p>PingChat uses:</p>
+        <ul class="legal-list">
+          <li>AI moderation systems</li>
+          <li>Automated detection technologies</li>
+          <li>Manual moderation review</li>
+          <li>User reporting systems</li>
+          <li>Real-time abuse detection</li>
+        </ul>
+        
+        <p>...to help maintain a safer platform experience.</p>
+
+        <h3>Violations & Enforcement</h3>
+        <p>Users who violate our policies may face:</p>
+        <ul class="legal-list">
+          <li>Warnings</li>
+          <li>Temporary restrictions</li>
+          <li>Permanent bans</li>
+          <li>Device or IP restrictions</li>
+          <li>Reporting to law enforcement where applicable</li>
+        </ul>
+
+        <div class="legal-highlight">
+          <strong>Zero Tolerance:</strong> We have a strict zero-tolerance policy for child exploitation, grooming, and illegal activity. Violations are reported to law enforcement immediately.
+        </div>
+      </section>
+
+      <!-- Responsible Use -->
+      <section class="legal-section" id="responsible">
+        <h2>Responsible Use</h2>
+        <p>PingChat encourages users to:</p>
+        
+        <ul class="legal-list">
+          <li>Communicate respectfully</li>
+          <li>Avoid harmful behavior</li>
+          <li>Report abusive users</li>
+          <li>Protect personal information</li>
+          <li>Follow all Community Guidelines and Terms of Service</li>
+          <li>Comply with local laws and regulations</li>
+        </ul>
+        
+        <p>Users are responsible for ensuring their use of PingChat complies with applicable laws in their jurisdiction.</p>
+      </section>
+
+      <!-- Platform Availability -->
+      <section class="legal-section" id="availability">
+        <h2>Platform Availability</h2>
+        <p>PingChat may modify, restrict, suspend, or discontinue certain features or Services at any time in order to:</p>
+        
+        <ul class="legal-list">
+          <li>Improve platform safety</li>
+          <li>Maintain system stability</li>
+          <li>Meet compliance requirements</li>
+          <li>Address technical issues</li>
+          <li>Enforce community policies</li>
+        </ul>
+        
+        <p>We'll do our best to notify users of significant changes, but we can't guarantee feature availability or content preservation.</p>
+      </section>
+
+      <!-- Why Choose PingChat -->
+      <section class="legal-section">
+        <h2>Why Choose PingChat?</h2>
+        
+        <div class="legal-card">
+          <h3>Fast & Responsive</h3>
+          <p>Instant matchmaking with users worldwide. No waiting rooms, no friction. Just press start and connect.</p>
+        </div>
+
+        <div class="legal-card">
+          <h3>Safe & Secure</h3>
+          <p>Advanced moderation, real-time abuse detection, and reporting tools keep your experience safe and positive.</p>
+        </div>
+
+        <div class="legal-card">
+          <h3>Privacy Focused</h3>
+          <p>Use PingChat as a guest with no account required. Your personal data stays private.</p>
+        </div>
+
+        <div class="legal-card">
+          <h3>Global Community</h3>
+          <p>Meet people from 70+ countries. Connect with different cultures and perspectives.</p>
+        </div>
+
+        <div class="legal-card">
+          <h3>Flexible</h3>
+          <p>Choose video chat for face-to-face connections or text chat for anonymous conversations.</p>
+        </div>
+
+        <div class="legal-card">
+          <h3>Always Free</h3>
+          <p>The core random chat experience is completely free. No hidden fees, no surprises.</p>
+        </div>
+      </section>
+
+      <!-- Join Us -->
+      <section class="legal-section">
+        <h2>Join Our Community</h2>
+        <div class="legal-card">
+          <p style="font-size: 1.1rem; margin-bottom: 1.5rem;">Ready to connect with people around the world? PingChat makes it easy to meet new friends instantly.</p>
+          <a href="/video" class="pc-btn pc-btn--primary" style="margin-right: 0.75rem;">Start Video Chat</a>
+          <a href="/chat" class="pc-btn pc-btn--ghost">Text Chat</a>
+        </div>
+      </section>
+
+      <!-- Footer Section -->
+      <section class="legal-footer-section">
+        <div class="legal-updated">
+          <label>Last Updated</label>
+          <time>May 16, 2026</time>
+        </div>
+
+        <div class="legal-contact">
+          <h3>Get in Touch</h3>
+          <p>Have questions or feedback? We'd love to hear from you:</p>
+          <div class="legal-contact-list">
+            <a href="mailto:support@yourdomain.com">support@yourdomain.com</a>
+            <a href="mailto:legal@yourdomain.com">legal@yourdomain.com</a>
+            <a href="mailto:abuse@yourdomain.com">abuse@yourdomain.com</a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ═══ Footer ═══ -->
+  <footer class="pc-footer">
+    <div class="pc-footer-inner">
+      <div class="pc-footer-logo">
+        <div class="pc-footer-logo-icon">P</div>
+        <span>PingChat</span>
+      </div>
+      <div class="pc-footer-content">
+        <nav aria-label="Legal navigation">
+          <a href="/terms">Terms of Service</a>
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/guidelines">Community Guidelines</a>
+          <a href="/safety">Safety Center</a>
+          <a href="/blogs">Blog</a>
+          <a href="/about">About Us</a>
+        </nav>
+        <div class="pc-footer-socials">
+          <a href="https://instagram.com/pingchat" class="pc-footer-social-btn" title="Instagram" aria-label="Follow on Instagram">
+            <img src="/homeicon/instagram.svg" alt="Instagram" />
+          </a>
+          <a href="https://twitter.com/pingchat" class="pc-footer-social-btn" title="X (Twitter)" aria-label="Follow on X">
+            <img src="/homeicon/x.svg" alt="X" />
+          </a>
+          <a href="https://discord.gg/pingchat" class="pc-footer-social-btn" title="Discord" aria-label="Join Discord">
+            <img src="/homeicon/discord.svg" alt="Discord" />
+          </a>
+          <a href="https://tiktok.com/@pingchat" class="pc-footer-social-btn" title="TikTok" aria-label="Follow on TikTok">
+            <img src="/homeicon/tiktok.svg" alt="TikTok" />
+          </a>
+        </div>
+        <div class="pc-footer-copyright">© PingChat 2026. All Rights Reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/pingchat-ui.js"></script>
+  <script src="/js/auth-modal.js"></script>
+</body>
+</html>
+

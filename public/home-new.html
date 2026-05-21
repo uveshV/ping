@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <title>PingChat — Free Random Video & Text Chat</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="description" content="Meet new people instantly with free random video and text chat. Connect cam-to-cam with strangers worldwide on PingChat." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png" />
+  <link href="css/pingchat-ui.css" rel="stylesheet" />
+  <link href="css/friends.css" rel="stylesheet" />
+  <link href="css/home.css" rel="stylesheet" />
+  <link href="css/auth-modal.css" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ═══ Header ═══ -->
+  <header class="pc-header pc-home-header" id="site-header">
+    <a class="pc-logo" href="/" aria-label="PingChat home">
+      <span class="pc-logo-icon">P</span>
+      <span>PingChat</span>
+    </a>
+
+    <nav class="pc-desktop-nav pc-hide-mobile" aria-label="Main navigation">
+      <a href="/" class="active">Home</a>
+      <a href="/about">About</a>
+      <a href="/blogs">Blog</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <div class="pc-header-actions">
+      <a class="pc-btn pc-btn--primary pc-btn--sm pc-header-join" id="pc-header-join" href="/signup" hidden>Join Free</a>
+      <a class="pc-header-avatar" id="pc-header-avatar" href="/dashboard" aria-label="Open profile" hidden>
+        <span class="pc-avatar-default" aria-hidden="true"></span>
+      </a>
+      <button class="pc-menu-btn" type="button" aria-label="Open menu" aria-controls="pc-mobile-menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="pc-menu-backdrop" data-menu-close></div>
+  <aside class="pc-mobile-menu" id="pc-mobile-menu" aria-hidden="true">
+    <a class="pc-menu-profile" id="pc-menu-profile" href="/dashboard" hidden>
+      <span class="pc-menu-profile-avatar">
+        <span class="pc-avatar-default" aria-hidden="true"></span>
+      </span>
+      <span class="pc-menu-profile-copy">
+        <strong id="pc-menu-profile-name">Profile</strong>
+        <small>View your profile</small>
+      </span>
+      <span class="pc-menu-chevron" aria-hidden="true">&rsaquo;</span>
+    </a>
+
+    <nav class="pc-menu-list" aria-label="Mobile navigation">
+      <a href="/"><span class="pc-menu-icon" data-icon="home"></span>Home</a>
+      <a href="/about"><span class="pc-menu-icon" data-icon="info"></span>About</a>
+      <a href="/blogs"><span class="pc-menu-icon" data-icon="blog"></span>Blog</a>
+      <a href="#faq"><span class="pc-menu-icon" data-icon="faq"></span>FAQ</a>
+      <button class="pc-menu-logout" id="pc-menu-logout" type="button" hidden><span class="pc-menu-icon" data-icon="logout"></span>Logout</button>
+    </nav>
+  </aside>
+
+  <main>
+
+    <!-- ═══ Hero ═══ -->
+    <section class="hero" id="hero">
+      <div class="hero-inner">
+        <div class="hero-text pc-anim-fadeUp">
+          <span class="pc-eyebrow">Free Random Chat</span>
+          <h1 class="hero-title">
+            Meet New People<br>
+            <span class="gradient-word">Instantly</span>
+          </h1>
+          <p class="hero-sub">
+            Connect face-to-face with strangers worldwide. Video chat or text — no downloads, no signup required.
+          </p>
+          <div class="hero-actions">
+            <a href="/video" class="pc-btn pc-btn--primary pc-btn--lg" id="hero-start-btn">
+              <img src="/homeicon/videochat.svg" alt="" class="btn-icon" />
+              Start Video Chat
+            </a>
+            <a href="/chat" class="pc-btn pc-btn--ghost pc-btn--lg">
+              <img src="/homeicon/startchat.svg" alt="" class="btn-icon" />
+              Text Chat
+            </a>
+          </div>
+          <div class="hero-badge">
+            <span class="dot"></span>
+            People chatting now — join them
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-card pc-anim-fadeUp pc-anim-delay-1">
+            <img src="/homeicon/1.webp" alt="Live chat user" loading="lazy" />
+          </div>
+          <div class="hero-card pc-anim-fadeUp pc-anim-delay-2">
+            <img src="/homeicon/2.webp" alt="Live chat user" loading="lazy" />
+          </div>
+          <div class="hero-card pc-anim-fadeUp pc-anim-delay-3">
+            <img src="/homeicon/3.webp" alt="Live chat user" loading="lazy" />
+          </div>
+          <div class="hero-card pc-anim-fadeUp pc-anim-delay-4">
+            <img src="/homeicon/4.webp" alt="Live chat user" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ Bottom Feature Section ═══ -->
+    <section class="features-bar-section" aria-label="Key features">
+      <div class="features-bar-container pc-reveal">
+        <div class="features-bar-card">
+          <div class="features-bar-col">
+            <div class="features-bar-icon-wrap bg-blue-soft">
+              <img src="/assets/homeicon/globe.svg" alt="Countries icon" class="features-bar-icon" loading="lazy" />
+            </div>
+            <div class="features-bar-text">
+              <strong class="color-blue">70+</strong>
+              <span>Countries</span>
+            </div>
+          </div>
+          
+          <div class="features-bar-divider"></div>
+          
+          <div class="features-bar-col">
+            <div class="features-bar-icon-wrap bg-blue-soft">
+              <img src="/assets/homeicon/lightning.svg" alt="Always Live icon" class="features-bar-icon" loading="lazy" />
+            </div>
+            <div class="features-bar-text">
+              <strong class="color-blue">24/7</strong>
+              <span>Always Live</span>
+            </div>
+          </div>
+          
+          <div class="features-bar-divider"></div>
+          
+          <div class="features-bar-col">
+            <div class="features-bar-icon-wrap bg-purple-soft">
+              <img src="/assets/homeicon/shield.svg" alt="Private icon" class="features-bar-icon" loading="lazy" />
+            </div>
+            <div class="features-bar-text">
+              <strong class="color-purple">Private</strong>
+              <span>by Default</span>
+            </div>
+          </div>
+          
+          <div class="features-bar-divider"></div>
+          
+          <div class="features-bar-col">
+            <div class="features-bar-icon-wrap bg-green-soft">
+              <img src="/assets/homeicon/target.svg" alt="Smart Matching icon" class="features-bar-icon" loading="lazy" />
+            </div>
+            <div class="features-bar-text">
+              <strong class="color-green">Smart</strong>
+              <span>Matching</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ Features ═══ -->
+    <section class="features pc-section pc-container" id="features">
+      <div class="features-header pc-reveal">
+        <span class="pc-eyebrow">Features</span>
+        <h2 class="pc-h2">Everything you need to chat</h2>
+        <p>Simple random chat with the controls people expect — no clutter, just conversation.</p>
+      </div>
+
+      <div class="features-grid">
+        <article class="feature-card pc-card pc-card--glow pc-reveal">
+          <div class="feature-icon bg-blue-soft">
+            <img src="/assets/homeicon/instant.svg" alt="Instant Connect icon" loading="lazy" />
+          </div>
+          <h3>Instant Connect</h3>
+          <p>Press start and connect in seconds. No registration, no waiting rooms, no friction.</p>
+        </article>
+        <article class="feature-card pc-card pc-card--glow pc-reveal">
+          <div class="feature-icon bg-purple-soft">
+            <img src="/assets/homeicon/video.svg" alt="Video & Text icon" loading="lazy" />
+          </div>
+          <h3>Video & Text</h3>
+          <p>Choose between face-to-face video chat or anonymous text conversations.</p>
+        </article>
+        <article class="feature-card pc-card pc-card--glow pc-reveal">
+          <div class="feature-icon bg-green-soft">
+            <img src="/assets/homeicon/interests.svg" alt="Interest Matching icon" loading="lazy" />
+          </div>
+          <h3>Interest Matching</h3>
+          <p>Add topics you care about and get matched with people who share your interests.</p>
+        </article>
+        <article class="feature-card pc-card pc-card--glow pc-reveal">
+          <div class="feature-icon bg-red-soft">
+            <img src="/assets/homeicon/privacy.svg" alt="Private by Default icon" loading="lazy" />
+          </div>
+          <h3>Private by Default</h3>
+          <p>Use guest access and keep your personal information completely private.</p>
+        </article>
+        <article class="feature-card pc-card pc-card--glow pc-reveal">
+          <div class="feature-icon bg-red-soft">
+            <img src="/assets/homeicon/moderation.svg" alt="Report & Block icon" loading="lazy" />
+          </div>
+          <h3>Report & Block</h3>
+          <p>Full moderation tools to report or block anyone breaking the community guidelines.</p>
+        </article>
+        <article class="feature-card pc-card pc-card--glow pc-reveal">
+          <div class="feature-icon bg-blue-soft">
+            <img src="/assets/homeicon/global.svg" alt="Global Chat icon" loading="lazy" />
+          </div>
+          <h3>Global Chat</h3>
+          <p>Meet people from different countries and cultures. Filter by region if you prefer.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ═══ How It Works ═══ -->
+    <section class="how-it-works pc-section pc-container" id="how-it-works">
+      <div class="how-header pc-reveal">
+        <span class="pc-eyebrow">How It Works</span>
+        <h2 class="pc-h2">Start chatting in 3 steps</h2>
+        <p>No complicated setup — just pick a mode and go.</p>
+      </div>
+
+      <div class="how-steps">
+        <div class="how-step pc-card pc-reveal">
+          <h3>Choose your mode</h3>
+          <p>Pick video chat for face-to-face or text chat for anonymous messaging. Add interests to find better matches.</p>
+        </div>
+        <div class="how-step pc-card pc-reveal">
+          <h3>Get matched</h3>
+          <p>Hit start and PingChat pairs you with a random stranger. Prefer someone specific? Use gender and country filters.</p>
+        </div>
+        <div class="how-step pc-card pc-reveal">
+          <h3>Chat & connect</h3>
+          <p>Talk, skip, or move to the next person anytime. Every conversation is a chance to meet someone new.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ Safety ═══ -->
+    <section class="safety pc-section pc-container" id="safety">
+      <div class="safety-inner">
+        <div class="safety-text pc-reveal">
+          <span class="pc-eyebrow">Your Safety Matters</span>
+          <h2 class="pc-h2">Chat with confidence</h2>
+          <p>PingChat is built with your safety in mind. We provide tools to keep your experience positive.</p>
+          <ul class="safety-list">
+            <li><span class="check">✓</span> Content moderation keeps conversations clean</li>
+            <li><span class="check">✓</span> One-tap report and block controls on every chat</li>
+            <li><span class="check">✓</span> No personal data required to start chatting</li>
+            <li><span class="check">✓</span> Community guidelines enforced by automated systems</li>
+            <li><span class="check">✓</span> Skip anyone you're not comfortable with instantly</li>
+          </ul>
+        </div>
+        <div class="safety-visual pc-card pc-reveal">
+          <div class="shield">🛡️</div>
+          <p>Protected by real-time AI content moderation</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ FAQ ═══ -->
+    <section class="faq pc-section pc-container" id="faq">
+      <div class="faq-header pc-reveal">
+        <span class="pc-eyebrow">FAQ</span>
+        <h2 class="pc-h2">Common questions</h2>
+        <p>Quick answers to help you get started.</p>
+      </div>
+
+      <div class="pc-faq-list">
+        <div class="pc-faq-item">
+          <div class="pc-faq-q">How does PingChat work?</div>
+          <div class="pc-faq-a"><p>Select your chat mode (video or text), add interests if you want, and press start. PingChat matches you with an available person instantly.</p></div>
+        </div>
+        <div class="pc-faq-item">
+          <div class="pc-faq-q">Is PingChat free?</div>
+          <div class="pc-faq-a"><p>Yes, the core random chat experience is completely free. Optional premium features are available for enhanced matching.</p></div>
+        </div>
+        <div class="pc-faq-item">
+          <div class="pc-faq-q">Do I need to create an account?</div>
+          <div class="pc-faq-a"><p>No — you can use PingChat as a guest. Creating an account lets you save preferences and access your profile across sessions.</p></div>
+        </div>
+        <div class="pc-faq-item">
+          <div class="pc-faq-q">Is my privacy protected?</div>
+          <div class="pc-faq-a"><p>Absolutely. No personal data is required. Guest access keeps you anonymous. Video streams are peer-to-peer and not recorded.</p></div>
+        </div>
+        <div class="pc-faq-item">
+          <div class="pc-faq-q">Can I filter who I chat with?</div>
+          <div class="pc-faq-a"><p>Yes. You can filter by gender and country. Adding interests helps match you with people who share similar topics.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ CTA Band ═══ -->
+    <section class="cta-band pc-section pc-container">
+      <div class="cta-card pc-reveal">
+        <h2 class="pc-h2">Ready to meet someone new?</h2>
+        <p>Jump into a conversation right now — it only takes one click.</p>
+        <a href="/video" class="pc-btn pc-btn--primary pc-btn--lg">Start Chatting Now</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══ Footer ═══ -->
+  <footer class="pc-footer">
+    <div class="pc-footer-inner">
+      <div class="pc-footer-logo">
+        <div class="pc-footer-logo-icon">P</div>
+        <span>PingChat</span>
+      </div>
+      <div class="pc-footer-content">
+        <nav aria-label="Legal navigation">
+          <a href="/terms">Terms of Service</a>
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/guidelines">Community Guidelines</a>
+          <a href="/safety">Safety Center</a>
+          <a href="/blogs">Blog</a>
+          <a href="/about">About Us</a>
+        </nav>
+        <div class="pc-footer-socials">
+          <a href="https://instagram.com/pingchat" class="pc-footer-social-btn" title="Instagram" aria-label="Follow on Instagram">
+            <img src="/homeicon/instagram.svg" alt="Instagram" />
+          </a>
+          <a href="https://twitter.com/pingchat" class="pc-footer-social-btn" title="X (Twitter)" aria-label="Follow on X">
+            <img src="/homeicon/x.svg" alt="X" />
+          </a>
+          <a href="https://discord.gg/pingchat" class="pc-footer-social-btn" title="Discord" aria-label="Join Discord">
+            <img src="/homeicon/discord.svg" alt="Discord" />
+          </a>
+          <a href="https://tiktok.com/@pingchat" class="pc-footer-social-btn" title="TikTok" aria-label="Follow on TikTok">
+            <img src="/homeicon/tiktok.svg" alt="TikTok" />
+          </a>
+        </div>
+        <div class="pc-footer-copyright">© PingChat 2026. All Rights Reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./js/pingchat-ui.js"></script>
+  <script src="./js/social-widgets.js"></script>
+  <script src="./js/auth-modal.js"></script>
+</body>
+</html>

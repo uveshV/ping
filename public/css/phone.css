@@ -1,0 +1,226 @@
+@media (max-width: 1000px) {
+  .modal-content {
+    width: 50%;
+  }
+}
+
+@media (min-width: 769px) {
+  body {
+    background: linear-gradient(180deg, #fff7ee 0%, #fffaf6 100%);
+  }
+
+  #main {
+    width: min(1180px, calc(100% - 24px));
+    min-height: calc(100vh - 24px);
+    margin: 12px auto;
+    border: 1px solid #ececec;
+    border-radius: 16px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    grid-template-rows: 72px auto 86px;
+  }
+
+  #top-bar {
+    border-bottom: 1px solid #efefef;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+    padding: 10px 16px;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(8px);
+  }
+
+  #logo img {
+    width: 124px;
+    height: auto;
+  }
+
+  #message-area {
+    margin: 0 10px 10px 0;
+    border-radius: 12px;
+    border: 1px solid #efefef;
+    background: linear-gradient(180deg, #fcfcfc 0%, #f7f7f7 100%);
+  }
+
+  #videos {
+    margin: 10px 0 10px 10px;
+  }
+
+  #input-area {
+    margin: 0;
+    border-top: 1px solid #efefef;
+    background: #fff;
+    padding: 10px;
+  }
+}
+
+@media (max-width: 1366px) {
+  /* main container styles */
+  #main {
+    grid-template-columns: 35% auto;
+  }
+
+  /* message area */
+  .message-status {
+    font-size: 18px;
+  }
+  .message {
+    font-size: 16px;
+  }
+
+  /* input area */
+  #input-area {
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+  #skip-btn {
+    padding: 5px 30px;
+    font-size: 16px;
+  }
+  #send-btn {
+    padding: 5px 30px;
+    font-size: 16px;
+  }
+  #message-input {
+    padding: 8px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    margin-right: 8px;
+  }
+}
+
+@media (max-width: 768px) {
+  /* main container styles — NOT for video-mobile-layout */
+  body:not(.video-mobile-layout) #main {
+    display: grid;
+    grid-template-columns: auto;
+    grid-template-rows: 64px 42% auto 74px;
+    grid-template-areas:
+      'top'
+      'vid'
+      'msg'
+      'inp';
+    width: calc(100% - 10px);
+    min-height: calc(100vh - 10px);
+    margin: 5px auto;
+    border-radius: 12px;
+    border: 1px solid #ececec;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+  }
+
+  /* top bar styles */
+  #top-bar {
+    padding: 8px 10px;
+    align-items: center;
+    border-bottom: 1px solid #efefef;
+    box-shadow: none;
+  }
+  #logo img {
+    width: 108px;
+    height: auto;
+  }
+  #logo h1 {
+    font-size: 2rem;
+    font-weight: 500;
+    margin: 0px;
+  }
+  #peopleOnline p {
+    font-size: 13px;
+  }
+  #feedback-btn {
+    margin: 0;
+    padding: 8px 10px;
+    border-radius: 8px;
+  }
+
+  /* video container — NOT for video-mobile-layout */
+  body:not(.video-mobile-layout) #videos {
+    margin: 10px 10px 6px;
+    grid-template-rows: auto;
+    grid-template-columns: 1fr 1fr;
+    margin-bottom: 0;
+    gap: 8px;
+  }
+  body:not(.video-mobile-layout) #self {
+    margin: 0;
+    margin-left: 5px;
+    overflow: hidden;
+  }
+  body:not(.video-mobile-layout) #peer {
+    margin: 0;
+    margin-right: 5px;
+    overflow: hidden;
+  }
+
+  /* input area */
+  #input-area {
+    box-sizing: border-box;
+    overflow: hidden;
+    padding: 8px;
+    border-top: 1px solid #efefef;
+    margin: 0;
+  }
+  #skip-btn {
+    padding: 9px 12px;
+    font-size: 14px;
+  }
+  #send-btn {
+    display: inline-block;
+    padding: 9px 12px;
+    font-size: 14px;
+  }
+  #message-input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    margin-right: 0;
+  }
+
+  .modal-content {
+    width: calc(100% - 24px);
+  }
+}
+
+@media (max-width: 550px) {
+  /* video container */
+  #videos {
+    margin: 10px;
+    grid-template-rows: 1fr 1fr;
+    grid-template-columns: auto;
+    gap: 8px;
+    position: relative;
+  }
+  #self {
+    margin: 0;
+    overflow: hidden;
+    position: static;
+    width: auto;
+    height: 100%;
+  }
+  #video-self {
+    border: 1px solid #888;
+    border-radius: 5%;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  #peer {
+    margin: 0;
+    overflow: hidden;
+    height: 100%;
+  }
+  #video-peer {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
+
+@media (max-width: 416px) {
+  #peopleOnline p {
+    margin: 10px;
+    margin-right: 0px;
+  }
+  #feedback-btn {
+    display: none;
+  }
+}

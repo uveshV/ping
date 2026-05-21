@@ -1,0 +1,123 @@
+@media (max-width: 768px) {
+  #top-bar {
+    min-height: 64px;
+    padding: 8px 12px;
+  }
+
+  #desktop-nav {
+    display: none;
+  }
+
+  #auth-actions {
+    display: none !important;
+  }
+
+  #mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  #logo img {
+    width: 110px;
+  }
+
+  #content {
+    width: calc(100% - 14px);
+    margin: 10px auto;
+    border-radius: 12px;
+    overflow: visible;
+  }
+
+  #social-message {
+    padding: 16px;
+    gap: 10px;
+  }
+
+  #message-content {
+    font-size: 14px;
+  }
+
+  #message-image {
+    max-height: 190px;
+  }
+
+  #instructions {
+    padding: 0 12px 10px;
+  }
+
+  #instructions p {
+    width: 100%;
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 14px;
+  }
+
+  #options-container {
+    padding: 8px 16px 18px;
+    gap: 14px;
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  #interest-container input,
+  #tag-container {
+    max-width: 100%;
+  }
+
+  #chat-options {
+    padding: 14px;
+    display: block;
+    width: 100%;
+  }
+
+  #button-container {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px;
+    width: 100%;
+  }
+
+  #button-container p {
+    text-align: center;
+  }
+
+  #button-container button {
+    width: 100% !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+
+  #footer {
+    display: flex !important;
+    flex-direction: column;
+    text-align: center;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: static !important;
+    margin-top: 6px;
+    padding: 16px 10px calc(16px + env(safe-area-inset-bottom));
+    background: #fff;
+    border-top: 1px solid #ececec;
+  }
+
+  #footer p,
+  #footer a {
+    display: block;
+    width: 100%;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .modal-content {
+    width: calc(100% - 24px) !important;
+    margin: 14px auto;
+  }
+}

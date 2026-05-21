@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <title>Login — PingChat</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="description" content="Login to PingChat to continue your video and text chat sessions." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png" />
+  <link href="css/pingchat-ui.css" rel="stylesheet" />
+  <link href="css/auth-new.css" rel="stylesheet" />
+</head>
+<body>
+  <header class="pc-header">
+    <a class="pc-logo" href="/" aria-label="PingChat home">
+      <span class="pc-logo-icon">P</span>
+      <span>PingChat</span>
+    </a>
+    <button class="pc-menu-btn" aria-label="Toggle menu">☰</button>
+    <nav class="pc-nav pc-hide-mobile">
+      <a href="/about">Community</a>
+      <a href="/terms">Rules</a>
+      <a href="/privacy">Safety</a>
+    </nav>
+    <div class="pc-header-actions">
+      <button class="pc-theme-toggle" aria-label="Toggle theme">
+        <span class="pc-theme-toggle-icon pc-theme-toggle-icon--moon">🌙</span>
+        <span class="pc-theme-toggle-icon pc-theme-toggle-icon--sun">☀️</span>
+      </button>
+      <a class="pc-btn pc-btn--ghost pc-btn--sm pc-hide-mobile" href="/">Home</a>
+      <a class="pc-btn pc-btn--primary pc-btn--sm" href="/signup">Join Now</a>
+    </div>
+  </header>
+
+  <div class="auth-layout">
+    <main class="auth-main pc-anim-fadeUp">
+      <section class="auth-pitch">
+        <span class="pc-eyebrow">Welcome back</span>
+        <h1>Jump into a <span class="gradient-word">live conversation</span></h1>
+        <p>Login to continue with your saved session, or start instantly with guest access.</p>
+        <ul class="auth-features pc-hide-mobile">
+          <li>Instant video & text chat</li>
+          <li>Interest-based matching</li>
+          <li>No downloads required</li>
+          <li>Private & anonymous</li>
+        </ul>
+      </section>
+
+      <section class="auth-card-new" aria-labelledby="auth-title">
+        <h2 id="auth-title" class="auth-card-title">Login</h2>
+        <p class="auth-card-sub">Choose how you want to continue.</p>
+
+        <div id="errorMessage" class="auth-msg"></div>
+        <div id="successMessage" class="auth-msg"></div>
+
+        <form id="loginForm" class="auth-form-new" autocomplete="on">
+          <div class="pc-field">
+            <label for="email">Email</label>
+            <input class="pc-input" type="email" id="email" name="email" required placeholder="you@example.com" />
+          </div>
+          <div class="pc-field">
+            <label for="password">Password</label>
+            <input class="pc-input" type="password" id="password" name="password" required placeholder="Your password" />
+          </div>
+          <button type="submit" class="pc-btn pc-btn--primary pc-btn--block">Login</button>
+        </form>
+
+        <div class="auth-or">or</div>
+
+        <div class="auth-alts">
+          <button id="googleLogin" class="auth-btn-google" type="button">Continue with Google</button>
+          <button id="guestLogin" class="auth-btn-guest" type="button">Continue as Guest</button>
+        </div>
+
+        <p class="auth-links-new">New here? <a href="/signup">Create an account</a></p>
+        <p class="auth-note-new">By continuing, you agree to our <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>.</p>
+      </section>
+    </main>
+
+    <footer class="pc-footer">
+      <div class="pc-footer-inner">
+        <div class="pc-footer-logo">
+          <div class="pc-footer-logo-icon">P</div>
+          <span>PingChat</span>
+        </div>
+        <div class="pc-footer-content">
+          <nav aria-label="Legal navigation">
+            <a href="/terms">Terms of Service</a>
+            <a href="/privacy">Privacy Policy</a>
+            <a href="/guidelines">Community Guidelines</a>
+            <a href="/safety">Safety Center</a>
+            <a href="/about">About Us</a>
+          </nav>
+          <div class="pc-footer-socials">
+            <a href="https://instagram.com/pingchat" class="pc-footer-social-btn" title="Instagram" aria-label="Follow on Instagram">📷</a>
+            <a href="https://twitter.com/pingchat" class="pc-footer-social-btn" title="X (Twitter)" aria-label="Follow on X">𝕏</a>
+            <a href="https://discord.gg/pingchat" class="pc-footer-social-btn" title="Discord" aria-label="Join Discord">💬</a>
+            <a href="https://tiktok.com/@pingchat" class="pc-footer-social-btn" title="TikTok" aria-label="Follow on TikTok">♪</a>
+          </div>
+          <div class="pc-footer-copyright">© PingChat 2026. All Rights Reserved.</div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="./js/pingchat-ui.js"></script>
+  <script defer src="./js/auth-page.js" type="module"></script>
+</body>
+</html>

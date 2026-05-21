@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <title>Pingchat Video Chat</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="description" content="Free random video chat with strangers worldwide on PingChat." />
+  <link rel="icon" type="image/png" href="favicon/favicon-32x32.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="css/pingchat-ui.css" rel="stylesheet" />
+  <link href="css/peer-strip-shared.css" rel="stylesheet" />
+  <link href="css/video-layout.css" rel="stylesheet" />
+  <link href="css/pingchat-media-widgets.css" rel="stylesheet" />
+  <link href="css/friends.css" rel="stylesheet" />
+  <link href="css/friend-sidebar.css" rel="stylesheet" />
+  <link href="css/profile-drawer.css" rel="stylesheet" />
+  <link href="css/blur-preview.css" rel="stylesheet" />
+  <link href="css/contentModeration.css" rel="stylesheet" />
+  <link href="css/report-modal.css" rel="stylesheet" />
+  <link href="css/history-toggle.css" rel="stylesheet" />
+
+  <!-- AI/ML scripts (TF.js, NSFWJS, MediaPipe) are now lazy-loaded
+       by js/lazyAILoader.js AFTER a video connection succeeds.
+       This eliminates ~2-4MB of render-blocking downloads at startup. -->
+</head>
+
+<body class="chat-panel-off">
+
+  <!-- ═══ Friend Sidebar (SPA — no page reload) ═══ -->
+  <aside id="friend-sidebar" class="fs-sidebar">
+    <!-- Header -->
+    <div class="fs-header">
+      <a class="pc-logo" href="/" aria-label="PingChat home">
+        <span class="pc-logo-icon">P</span>
+        <span>PingChat</span>
+      </a>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fs-nav">
+      <button class="fs-nav-item active" data-panel="chats" type="button">
+        <img class="fs-nav-icon" src="/sidebar/chats.svg" alt="Chats" /><span>Chats</span>
+        <span class="fs-badge" id="fs-chats-badge"></span>
+      </button>
+      <button class="fs-nav-item" data-panel="friends" type="button">
+        <img class="fs-nav-icon" src="/sidebar/Friends.svg" alt="Friends" /><span>Friends</span>
+        <span class="fs-badge" id="fs-friends-badge"></span>
+      </button>
+      <button class="fs-nav-item" data-panel="requests" type="button">
+        <img class="fs-nav-icon" src="/sidebar/Request.svg" alt="Requests" /><span>Requests</span>
+        <span class="fs-badge" id="fs-requests-badge"></span>
+      </button>
+      <button class="fs-nav-item" data-panel="text-chat-history" type="button">
+        <img class="fs-nav-icon" src="/sidebar/text-chat.svg" alt="Text Chat" /><span>Text Chat</span>
+      </button>
+      <button class="fs-nav-item active-page" data-panel="video-chat-history" type="button">
+        <img class="fs-nav-icon" src="/sidebar/video chat.svg" alt="Video Chat" /><span>Video Chat</span>
+      </button>
+      <div class="fs-nav-divider"></div>
+      <button class="fs-nav-item" data-panel="favorites" type="button">
+        <img class="fs-nav-icon" src="/sidebar/favorite.svg" alt="Favorites" /><span>Favorites</span>
+      </button>
+    </nav>
+
+    <!-- Content Panels -->
+    <div id="fs-panel-friends" class="fs-panel">
+      <div class="fs-panel-list"></div>
+    </div>
+    <div id="fs-panel-requests" class="fs-panel">
+      <div class="fs-panel-list"></div>
+    </div>
+
+    <!-- Text Chat History Panel -->
+    <div id="fs-panel-text-chat-history" class="fs-panel">
+      <div class="fs-panel-header">Text Chat History</div>
+      <div class="fs-panel-list" id="fs-text-chat-list"></div>
+    </div>
+
+    <!-- Video Chat History Panel -->
+    <div id="fs-panel-video-chat-history" class="fs-panel">
+      <div class="fs-panel-header">Video Chat History</div>
+      <div class="fs-panel-list" id="fs-video-chat-list"></div>
+    </div>
+
+    <!-- Recent Chats (default view) -->
+    <div class="fs-recent">
+      <div class="fs-recent-header">
+        <span>RECENT CHATS</span>
+        <button class="fs-recent-add" type="button" title="New chat">+</button>
+      </div>
+      <div id="fs-recent-list" class="fs-recent-list"></div>
+    </div>
+
+    <!-- Upgrade -->
+    <div class="fs-upgrade">
+      <button class="fs-upgrade-btn" type="button">
+        <span>👑</span>
+        <div>
+          <div class="fs-upgrade-title">Upgrade to Premium</div>
+          <div class="fs-upgrade-desc">Unlock all features and more!</div>
+        </div>
+        <span class="fs-upgrade-arrow">›</span>
+      </button>
+    </div>
+
+    <!-- Chat Panel (slides over sidebar) -->
+    <div id="fs-chat-panel" class="fs-chat-panel">
+      <div class="fs-chat-header">
+        <button class="fs-chat-back" type="button" aria-label="Back">‹</button>
+        <div class="fs-card-avatar"><span>?</span></div>
+        <div class="fs-chat-header-info">
+          <div class="fs-chat-header-name">Friend</div>
+          <div class="fs-chat-header-status">Offline</div>
+        </div>
+        <div class="fs-chat-header-actions">
+          <button class="fs-action-btn fs-action-add" id="fs-chat-add-friend" type="button" title="Add Friend">+
+            Add</button>
+          <button class="fs-action-btn fs-action-block" id="fs-chat-block-user" type="button"
+            title="Block User">🚫</button>
+        </div>
+      </div>
+
+      <!-- User Details Card -->
+      <div id="fs-chat-user-details" class="fs-chat-user-details">
+        <div class="fs-user-detail-row">
+          <span class="fs-detail-label">Username</span>
+          <span class="fs-detail-value" id="fs-detail-username">—</span>
+        </div>
+        <div class="fs-user-detail-row">
+          <span class="fs-detail-label">Gender</span>
+          <span class="fs-detail-value" id="fs-detail-gender">—</span>
+        </div>
+        <div class="fs-user-detail-row">
+          <span class="fs-detail-label">Country</span>
+          <span class="fs-detail-value" id="fs-detail-country">—</span>
+        </div>
+        <div class="fs-user-detail-row">
+          <span class="fs-detail-label">Status</span>
+          <span class="fs-detail-value" id="fs-detail-status">—</span>
+        </div>
+      </div>
+
+      <div class="fs-chat-messages"></div>
+      <div class="fs-chat-input">
+        <input type="text" placeholder="Type a message..." autocomplete="off" />
+        <button class="fs-chat-send-btn" type="button" aria-label="Send">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Sidebar backdrop (mobile) -->
+  <div id="fs-backdrop" class="fs-backdrop"></div>
+
+  <!-- Toast -->
+  <div id="fs-toast" class="fs-toast"></div>
+  <main id="main" class="video-chat-shell">
+    <section id="videos" class="video-pane" aria-label="Video chat">
+      <div id="top-bar" class="mobile-topbar mobile-topbar--glass">
+        <button id="fs-mobile-toggle" class="fs-mobile-toggle mobile-topbar-menu" type="button" aria-label="Friends menu">☰</button>
+        <button id="mobile-profile-btn" class="mobile-premium-profile-btn" type="button" aria-label="My profile"
+          title="My profile" onclick="PingProfile.open()">
+          <span class="mobile-premium-profile-btn__ring" aria-hidden="true"></span>
+          <span class="mobile-premium-profile-btn__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+          </span>
+        </button>
+      </div>
+
+      <div id="peer" class="video-frame remote-frame">
+        <video class="video-player mirror" id="video-peer" autoplay playsinline></video>
+        <div id="peer-video-loader"></div>
+        <div id="mobile-search-status" class="mobile-search-status">Searching for a partner...</div>
+        <div id="peer-identity-overlay" class="identity-overlay identity-overlay--mobile-glass hidden">
+          <div class="mobile-premium-peer-bar" role="group" aria-label="Stranger info">
+            <div class="mobile-premium-peer-bar__segment mobile-premium-peer-bar__location">
+              <span id="peer-overlay-flag" class="peer-strip-flag-slot peer-mobile-flag-slot"></span>
+              <span id="peer-overlay-place" class="peer-overlay-place-line"></span>
+            </div>
+            <span class="mobile-premium-peer-bar__divider" aria-hidden="true"></span>
+            <span id="peer-overlay-gender"
+              class="peer-strip-gender-slot peer-overlay-gender--compact mobile-premium-peer-bar__segment mobile-premium-peer-bar__gender"></span>
+            <span class="mobile-premium-peer-bar__divider" aria-hidden="true"></span>
+            <button id="mobile-report-btn" type="button"
+              class="mobile-premium-peer-bar__segment mobile-premium-peer-bar__report" title="Report">
+              <img class="mobile-premium-peer-bar__report-icon" src="/assets/icon/report mobile.svg" width="15" height="15" alt="Report" aria-hidden="true" style="display: block; object-fit: contain;" />
+              <span class="mobile-premium-peer-bar__report-label">Report</span>
+            </button>
+            <span class="mobile-premium-peer-bar__divider" aria-hidden="true"></span>
+            <button id="love-btn" class="love-btn mobile-premium-peer-bar__segment mobile-premium-peer-bar__love"
+              type="button" title="Love this user">
+              <span class="mobile-premium-peer-bar__love-icon" aria-hidden="true">❤️</span>
+              <strong id="love-count">0</strong>
+            </button>
+            <span class="mobile-premium-peer-bar__divider" aria-hidden="true"></span>
+            <button id="video-add-friend-btn" class="add-friend-btn mobile-premium-peer-bar__add" type="button"
+              style="display:none;" title="Add friend" aria-label="Add friend">
+              <span class="mobile-premium-peer-bar__add-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                  <circle cx="8.5" cy="7" r="4" />
+                  <path d="M20 8v6M23 11h-6" />
+                </svg>
+              </span>
+            </button>
+          </div>
+        </div>
+        <!-- Desktop identity label (always shown on desktop when connected) -->
+        <div id="peer-desktop-label" class="video-label-overlay peer-label peer-label--premium">
+          <span id="peer-label-flag" class="peer-strip-flag-slot"></span>
+          <span class="peer-label-text">
+            <span id="peer-label-place"></span>
+            <span id="peer-label-gender" class="peer-strip-gender-slot"></span>
+          </span>
+        </div>
+      </div>
+
+      <div id="self" class="video-frame local-frame">
+        <video class="video-player mirror raw-local-video" id="video-raw-local" autoplay playsinline
+          muted="muted"></video>
+        <canvas class="video-player mirror" id="filter-canvas"></canvas>
+        <video class="video-player mirror" id="video-self" autoplay playsinline muted="muted"></video>
+        <div id="filter-controls-container"></div>
+        <!-- Desktop controls (Camera/Mic/Filters/Settings) inside self camera -->
+        <div class="desktop-video-controls" aria-label="Video controls">
+          <button id="desk-reactions-btn" type="button" title="Reactions" class="desk-svg-btn">
+            <span class="desk-reaction-emoji" aria-hidden="true">😀</span>
+            <span>Reactions</span>
+          </button>
+          <button id="camera-nav-btn" type="button" title="Camera toggle" class="desk-svg-btn">
+            <img src="/assets/camera.svg" alt="Camera" class="desk-svg-icon" />
+            <span>Camera</span>
+          </button>
+          <button id="mic-nav-btn" type="button" title="Mic toggle" class="desk-svg-btn">
+            <img src="/assets/mic.svg" alt="Mic" class="desk-svg-icon" />
+            <span>Mic</span>
+          </button>
+          <button id="desktop-effects-btn" type="button" title="Filters" class="desk-svg-btn">
+            <img src="/assets/mask.svg" alt="Filters" class="desk-svg-icon" />
+            <span>Filters</span>
+          </button>
+          <button id="desktop-settings-btn" type="button" title="Settings" class="desk-svg-btn">
+            <img src="/assets/setting.svg" alt="Settings" class="desk-svg-icon" />
+            <span>Settings</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter panel overlay (mobile + desktop) -->
+      <div id="filter-overlay-panel" class="filter-overlay-panel">
+        <div class="filter-overlay-header">
+          <span>Filters & Effects</span>
+          <button id="filter-overlay-close" type="button" aria-label="Close">✕</button>
+        </div>
+        <div id="filter-overlay-content" class="filter-overlay-content"></div>
+      </div>
+
+      <div class="match-controls">
+        <button id="back-btn" type="button">‹ Back</button>
+        <button id="next-btn" type="button">Next ›</button>
+      </div>
+
+      <nav class="bottom-nav" aria-label="Video controls">
+        <button id="settings-btn" type="button" title="Settings" class="nav-svg-btn">
+          <img src="/assets/setting.svg" alt="Settings" class="nav-svg-icon" />
+        </button>
+        <button id="pause-nav-btn" type="button" title="Start or stop" class="nav-svg-btn">
+          <img src="/assets/play.svg" alt="Play" class="nav-svg-icon" id="pause-nav-icon" />
+        </button>
+        <button id="reactions-nav-btn" type="button" title="Reactions" class="nav-svg-btn nav-reactions-btn">
+          <span class="nav-reactions-label" aria-hidden="true">😀</span>
+          <span class="nav-reactions-text">Reactions</span>
+        </button>
+        <button id="effects-btn" type="button" title="Mask and filters" class="nav-svg-btn">
+          <img src="/assets/mask.svg" alt="Filters" class="nav-svg-icon" />
+        </button>
+        <button id="chat-nav-btn" type="button" title="Chat" class="nav-svg-btn">
+          <img src="/assets/chat.svg" alt="Chat" class="nav-svg-icon" />
+        </button>
+      </nav>
+
+      <!-- Start Chat Card overlaid on video area -->
+      <div id="start-chat-card" class="start-chat-card hidden">
+        <button id="start-chat-card-btn" class="start-chat-main" type="button">▷ Start Chat</button>
+        <button class="start-chat-upgrade-btn" type="button">♛ Unlock All Features</button>
+        <div class="unified-interest-box">
+          <div id="selected-interest-chips" class="unified-chips-area"></div>
+          <input id="matching-interests" class="unified-interest-input start-chat-interest-input" type="text"
+            placeholder="Add your interests" autocomplete="off" />
+          <div class="unified-interest-divider"></div>
+          <div id="suggested-interest-chips" class="unified-chips-area suggestions-area"></div>
+        </div>
+        <div class="start-chat-filters">
+          <div class="start-chat-filter-row">
+            <label class="start-chat-filter-label">Gender</label>
+            <select id="matching-gender" class="start-chat-filter-select" aria-label="Gender preference">
+              <option value="everyone">Everyone</option>
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+            </select>
+          </div>
+          <div class="start-chat-filter-row">
+            <label class="start-chat-filter-label">Country</label>
+            <select id="matching-country" class="start-chat-filter-select" aria-label="Country preference">
+              <option value="any">Any country</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="reaction-float-layer" class="reaction-float-layer" aria-hidden="true"></div>
+    </section>
+
+    <section class="chat-pane" aria-label="Chat">
+      <div class="desktop-topbar">
+        <a class="pc-logo" href="/" aria-label="PingChat home">
+          <span class="pc-logo-icon">P</span>
+          <span>PingChat</span>
+        </a>
+        <div class="desktop-account-actions">
+          <button class="pc-header-avatar" id="pc-header-avatar" type="button" aria-label="Open profile" onclick="PingProfile.open()" title="My profile">
+            <span class="pc-avatar-default" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="desktop-controls">
+        <div class="desktop-filters">
+          <span class="filter-label">Chat Filters:</span>
+          <label>Gender:
+            <select id="desktop-gender-filter">
+              <option value="everyone">All</option>
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+            </select>
+          </label>
+          <label>Country:
+            <select id="desktop-country-filter">
+              <option value="any">All</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div id="desktop-peer-info" class="desktop-peer-info desktop-peer-strip hidden">
+        <div class="desktop-peer-strip__identity">
+          <div id="desktop-peer-flag" class="peer-strip-flag-slot"></div>
+          <div class="desktop-peer-strip__meta">
+            <span id="desktop-peer-place" class="desktop-peer-strip__place"></span>
+            <span id="desktop-peer-gender" class="peer-strip-gender-slot"></span>
+          </div>
+        </div>
+        <div class="desktop-peer-strip__actions">
+          <button id="desktop-love-btn" class="desktop-love-btn pc-premium-love" type="button" title="Love this stranger">
+            <span class="pc-premium-love__glow" aria-hidden="true"></span>
+            <span class="pc-premium-love__icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+            </span>
+            <strong id="desktop-love-count" class="pc-premium-love__n">0</strong>
+          </button>
+          <button id="peer-flag-btn" class="desktop-report-btn pc-premium-report" type="button"
+            title="Report or block">
+            <img class="pc-premium-report__svg" src="/assets/icon/report pc.svg" width="20" height="20" alt="Report" aria-hidden="true" style="display: block; object-fit: contain;" />
+          </button>
+          <button id="desktop-add-friend-btn" class="add-friend-btn add-friend-btn--strip pc-premium-add" type="button"
+            style="display:none;">+ Add Friend</button>
+        </div>
+      </div>
+
+      <div id="message-area" class="message-area">
+
+        <div id="messages"></div>
+        <div id="typing" class="message typing" style="display:none;">Stranger is typing...</div>
+      </div>
+
+      <div id="input-area" class="input-area">
+        <button class="button pc-btn pc-btn--ghost pc-btn--sm" id="skip-btn" type="button">Next</button>
+        <button class="button pc-btn pc-btn--primary pc-btn--sm" id="pause-btn" type="button">Start</button>
+        <button class="button" id="resume-btn" type="button" style="display:none;">Resume</button>
+        <button class="button" id="mute-btn" type="button">Mute</button>
+        <button class="button" id="camera-btn" type="button">Camera Off</button>
+        <button class="button" id="reconnect-btn" type="button">Reconnect</button>
+        <div class="modern-input-wrap">
+          <input id="message-input" type="text" placeholder="Type a message..." autocomplete="off" />
+          <button class="input-action-btn gif-badge-btn" id="gif-btn" type="button" title="Send GIF">
+            <span class="gif-badge">GIF</span>
+          </button>
+          <button class="input-action-btn" id="emoji-btn" type="button" title="Emoji">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M8 14s1.5 2 4 2 4-2 4-2" />
+              <line x1="9" y1="9" x2="9.01" y2="9" />
+              <line x1="15" y1="9" x2="15.01" y2="9" />
+            </svg>
+          </button>
+          <button class="input-send-btn" id="send-btn" type="button" title="Send message">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="settings-modal" class="rtc-modal">
+    <div class="rtc-modal-content">
+      <h3>Settings</h3>
+      <div class="rtc-item"><span>Switch Camera</span><button class="rtc-chip" id="switch-camera-btn">Switch</button>
+      </div>
+      <div class="rtc-item"><span>Camera On/Off</span><button class="rtc-chip" id="camera-toggle-btn">Toggle</button>
+      </div>
+      <div class="rtc-item"><span>Mic On/Off</span><button class="rtc-chip" id="mic-toggle-btn">Toggle</button></div>
+      <div class="rtc-item"><span>Audio On/Off</span><button class="rtc-chip" id="audio-toggle-btn">Toggle</button>
+      </div>
+      <div class="rtc-item"><span>Chat Settings</span><button class="rtc-chip" id="chat-settings-btn">Open</button>
+      </div>
+      <div class="rtc-item"><span>Unlock All Features</span><button class="rtc-chip" id="unlock-btn">Premium</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const oauthSession = params.get('session');
+      if (oauthSession) {
+        localStorage.setItem('sessionId', oauthSession);
+        window.history.replaceState({}, document.title, window.location.pathname);
+      }
+      const sessionId = localStorage.getItem('sessionId') || sessionStorage.getItem('sessionId');
+      if (!sessionId) {
+        window.location.href = '/login?' + new URLSearchParams({ redirect: '/video' });
+      }
+    })();
+  </script>
+  <script src="./js/pingchat-ui.js"></script>
+  <script src="./js/social-widgets.js"></script>
+  <script src="./js/friends-history.js"></script>
+  <script src="./js/friends-sidebar.js"></script>
+  <script src="./js/profile-drawer.js"></script>
+  <script defer src="./js/main.js"></script>
+  <script src="./js/reportModal.js"></script>
+  <script src="./js/history-toggle.js"></script>
+  <script defer src="./js/video.js" type="module"></script>
+</body>
+
+</html>

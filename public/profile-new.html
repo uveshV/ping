@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <title>Profile — PingChat</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="description" content="Manage your PingChat profile, settings, and chat preferences." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png" />
+  <link href="css/pingchat-ui.css" rel="stylesheet" />
+  <link href="css/friends.css" rel="stylesheet" />
+  <link href="css/profile-new.css" rel="stylesheet" />
+</head>
+<body>
+
+  <header class="pc-header">
+    <a class="pc-logo" href="/" aria-label="PingChat home">
+      <span class="pc-logo-icon">P</span>
+      <span>PingChat</span>
+    </a>
+    <button class="pc-menu-btn" aria-label="Toggle menu">☰</button>
+    <nav class="pc-nav pc-hide-mobile">
+      <a href="/">Home</a>
+      <a href="/video">Video Chat</a>
+      <a href="/chat">Text Chat</a>
+    </nav>
+    <div class="pc-header-actions">
+      <button class="pc-theme-toggle" aria-label="Toggle theme">
+        <span class="pc-theme-toggle-icon pc-theme-toggle-icon--moon">🌙</span>
+        <span class="pc-theme-toggle-icon pc-theme-toggle-icon--sun">☀️</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="profile-layout">
+
+    <!-- ═══ Sidebar ═══ -->
+    <aside class="profile-sidebar pc-card pc-anim-fadeUp">
+      <div class="profile-avatar-section">
+        <div class="profile-avatar" id="profileAvatar">U</div>
+        <div>
+          <div class="profile-name" id="profileUsername">Loading...</div>
+          <div class="profile-email" id="profileEmail">Loading...</div>
+          <div class="profile-status">Online</div>
+        </div>
+      </div>
+
+      <div class="profile-details">
+        <div class="detail-row">
+          <span class="detail-label">Account Type</span>
+          <span class="detail-value" id="accountType">—</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Member Since</span>
+          <span class="detail-value" id="memberSince">—</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Last Seen</span>
+          <span class="detail-value" id="lastSeen">—</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Interests</span>
+          <div class="profile-interests" id="interestsContainer">
+            <span class="profile-interest">chatting</span>
+            <span class="profile-interest">friends</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-actions">
+        <a href="/" class="pc-btn pc-btn--primary pc-btn--block">Start New Chat</a>
+        <button id="editProfile" class="pc-btn pc-btn--ghost pc-btn--block">Edit Profile</button>
+        <button id="logoutButton" class="pc-btn pc-btn--danger pc-btn--block">Logout</button>
+      </div>
+    </aside>
+
+    <!-- ═══ Content ═══ -->
+    <div class="profile-content pc-anim-fadeUp pc-anim-delay-1">
+
+      <!-- Quick Actions -->
+      <section>
+        <h2 class="profile-section-title">Start Chatting</h2>
+        <div class="quick-actions">
+          <a href="/chat" class="quick-action-card pc-card pc-card--glow">
+            <div class="quick-action-icon" style="background:var(--pc-grad-primary)">💬</div>
+            <h3>Text Chat</h3>
+            <p>Anonymous text conversations with random strangers</p>
+          </a>
+          <a href="/video" class="quick-action-card pc-card pc-card--glow">
+            <div class="quick-action-icon" style="background:var(--pc-grad-purple)">🎥</div>
+            <h3>Video Chat</h3>
+            <p>Face-to-face video calls with people worldwide</p>
+          </a>
+        </div>
+      </section>
+
+      <!-- Settings -->
+      <section>
+        <h2 class="profile-section-title">Settings</h2>
+        <div class="settings-grid">
+          <div class="settings-item">
+            <div class="settings-item-info">
+              <span class="settings-item-label">Light Theme</span>
+              <span class="settings-item-desc">Clean professional theme enabled</span>
+            </div>
+            <button class="pc-theme-toggle" aria-label="Toggle theme">
+              <span class="pc-theme-toggle-icon pc-theme-toggle-icon--moon">🌙</span>
+              <span class="pc-theme-toggle-icon pc-theme-toggle-icon--sun">☀️</span>
+            </button>
+          </div>
+          <div class="settings-item">
+            <div class="settings-item-info">
+              <span class="settings-item-label">Notifications</span>
+              <span class="settings-item-desc">Get notified about new messages</span>
+            </div>
+            <button class="toggle-switch active" id="notif-toggle" aria-label="Toggle notifications"></button>
+          </div>
+          <div class="settings-item">
+            <div class="settings-item-info">
+              <span class="settings-item-label">Sound Effects</span>
+              <span class="settings-item-desc">Play sounds for chat events</span>
+            </div>
+            <button class="toggle-switch active" id="sound-toggle" aria-label="Toggle sounds"></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- How it works -->
+      <section>
+        <div class="how-box">
+          <h4>How PingChat works</h4>
+          <div class="how-box-steps">
+            <p>Add your interests to match with like-minded people</p>
+            <p>Choose text or video chat mode</p>
+            <p>Connect with strangers who share your interests</p>
+            <p>Your conversations are saved in your profile</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="pc-footer">
+    <div class="pc-footer-inner">
+      <div class="pc-footer-logo">
+        <div class="pc-footer-logo-icon">P</div>
+        <span>PingChat</span>
+      </div>
+      <div class="pc-footer-content">
+        <nav aria-label="Legal navigation">
+          <a href="/terms">Terms of Service</a>
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/guidelines">Community Guidelines</a>
+          <a href="/safety">Safety Center</a>
+          <a href="/about">About Us</a>
+        </nav>
+        <div class="pc-footer-socials">
+          <a href="https://instagram.com/pingchat" class="pc-footer-social-btn" title="Instagram" aria-label="Follow on Instagram">📷</a>
+          <a href="https://twitter.com/pingchat" class="pc-footer-social-btn" title="X (Twitter)" aria-label="Follow on X">𝕏</a>
+          <a href="https://discord.gg/pingchat" class="pc-footer-social-btn" title="Discord" aria-label="Join Discord">💬</a>
+          <a href="https://tiktok.com/@pingchat" class="pc-footer-social-btn" title="TikTok" aria-label="Follow on TikTok">♪</a>
+        </div>
+        <div class="pc-footer-copyright">© PingChat 2026. All Rights Reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Edit Profile Modal -->
+  <div class="pc-modal-backdrop" id="editProfileModal">
+    <div class="pc-modal">
+      <h3 class="pc-h3" style="margin-bottom:1rem;">Edit Profile</h3>
+      <form id="editProfileForm" class="edit-form">
+        <div class="pc-field">
+          <label class="pc-label" for="editBio">Bio</label>
+          <textarea id="editBio" class="pc-input" placeholder="Tell others about yourself" rows="3"></textarea>
+        </div>
+        <div class="pc-field">
+          <label class="pc-label" for="editInterests">Interests (comma separated)</label>
+          <input type="text" id="editInterests" class="pc-input" placeholder="e.g. music, movies, sports" />
+        </div>
+        <div class="edit-actions">
+          <button type="button" id="cancelEdit" class="pc-btn pc-btn--ghost">Cancel</button>
+          <button type="submit" class="pc-btn pc-btn--primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="./js/pingchat-ui.js"></script>
+  <script src="./js/social-widgets.js"></script>
+  <script>
+    // Toggle switches
+    document.querySelectorAll('.toggle-switch:not(.pc-theme-toggle)').forEach(btn => {
+      btn.addEventListener('click', () => btn.classList.toggle('active'));
+    });
+
+    // Edit profile modal
+    const editModal = document.getElementById('editProfileModal');
+    document.getElementById('editProfile')?.addEventListener('click', () => editModal.classList.add('active'));
+    document.getElementById('cancelEdit')?.addEventListener('click', () => editModal.classList.remove('active'));
+    editModal?.addEventListener('click', e => { if (e.target === editModal) editModal.classList.remove('active'); });
+
+    // Auth check + profile load (reuses existing logic)
+    const $ = s => document.querySelector(s);
+    function getSessionId() { return localStorage.getItem('sessionId'); }
+
+    (function() {
+      const params = new URLSearchParams(window.location.search);
+      const oauthSession = params.get('session');
+      if (oauthSession) {
+        localStorage.setItem('sessionId', oauthSession);
+        params.delete('session');
+        window.history.replaceState({}, '', window.location.pathname + (params.toString() ? '?' + params : ''));
+      }
+      if (!getSessionId()) { window.location.href = '/login'; return; }
+    })();
+
+    async function loadProfile() {
+      const sid = getSessionId();
+      if (!sid) return;
+      try {
+        const r = await fetch('/api/profile', { headers: { Authorization: 'Bearer ' + sid } });
+        if (r.status === 401) { localStorage.clear(); window.location.href = '/login'; return; }
+        if (!r.ok) throw new Error();
+        const d = await r.json();
+        if (!d.success) throw new Error();
+        const p = d.profile;
+        const fl = p.username.charAt(0).toUpperCase();
+        $('#profileAvatar').textContent = fl;
+        $('#profileUsername').textContent = p.username;
+        if (p.isGuest) $('#profileUsername').innerHTML += '<span class="profile-guest-badge">Guest</span>';
+        $('#profileEmail').textContent = p.email || 'No email (Guest)';
+        $('#accountType').textContent = p.isGuest ? 'Guest User' : 'Registered User';
+        $('#memberSince').textContent = new Date(p.createdAt).toLocaleDateString();
+        $('#lastSeen').textContent = new Date(p.lastSeen).toLocaleString();
+        const ic = $('#interestsContainer');
+        ic.innerHTML = '';
+        if (p.interests?.length) {
+          p.interests.forEach(i => { if (i.trim()) { const s = document.createElement('span'); s.className = 'profile-interest'; s.textContent = i.trim(); ic.appendChild(s); }});
+        } else { ic.innerHTML = '<span style="color:var(--pc-text-muted);font-style:italic;font-size:0.813rem">No interests added</span>'; }
+      } catch (e) {
+        const u = localStorage.getItem('username');
+        if (u) { $('#profileAvatar').textContent = u.charAt(0).toUpperCase(); $('#profileUsername').textContent = u; }
+      }
+    }
+
+    document.getElementById('logoutButton')?.addEventListener('click', async () => {
+      try { await fetch('/api/logout', { method: 'POST', headers: { Authorization: 'Bearer ' + getSessionId(), 'Content-Type': 'application/json' } }); } catch(e) {}
+      localStorage.clear(); window.location.href = '/login';
+    });
+
+    document.getElementById('editProfileForm')?.addEventListener('submit', async e => {
+      e.preventDefault();
+      const sid = getSessionId(); if (!sid) return;
+      try {
+        const r = await fetch('/api/profile', { method: 'PUT', headers: { Authorization: 'Bearer ' + sid, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ bio: $('#editBio').value, interests: $('#editInterests').value.split(',').map(i=>i.trim()).filter(i=>i) })
+        });
+        if (r.ok) { editModal.classList.remove('active'); await loadProfile(); }
+      } catch(e) { console.error(e); }
+    });
+
+    loadProfile();
+  </script>
+</body>
+</html>
+

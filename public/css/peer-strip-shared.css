@@ -1,0 +1,160 @@
+/* ═══════════════════════════════════════════════════════════════
+   PingChat — Shared peer strip: circular flags + premium actions
+   (Video desktop strip + Text chat bar)
+   ═══════════════════════════════════════════════════════════════ */
+
+.peer-strip-flag-slot {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+}
+
+.pc-peer-flag-ring {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: rgb(255 255 255 / 0.92);
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--pc-accent) 45%, transparent),
+    0 4px 14px rgb(13 53 119 / 0.15),
+    inset 0 1px 0 rgb(255 255 255 / 0.7);
+  line-height: 0;
+}
+
+html[data-theme='dark'] .pc-peer-flag-ring {
+  background: rgb(30 41 62 / 0.95);
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--pc-accent) 35%, transparent),
+    0 4px 16px rgb(0 0 0 / 0.45),
+    inset 0 1px 0 rgb(255 255 255 / 0.06);
+}
+
+.pc-peer-flag-img {
+  width: 32px;
+  height: 32px;
+  display: block;
+  object-fit: cover;
+  image-rendering: -webkit-optimize-contrast;
+}
+
+.pc-peer-flag-globe {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: var(--pc-text-muted);
+}
+
+.pc-peer-flag-globe svg {
+  display: block;
+}
+
+.pc-premium-report {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--border-hover) 80%, #fca5a5 55%);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--surface, var(--pc-surface)) 90%, rgb(239 170 159 / 0.15)),
+    color-mix(in srgb, var(--pc-surface-alt) 94%, rgb(239 170 159 / 0.1))
+  );
+  cursor: pointer;
+  color: color-mix(in srgb, #ef4444 55%, var(--pc-text-muted));
+  box-shadow:
+    0 2px 8px rgb(239 109 118 / 0.16),
+    inset 0 1px 0 rgb(255 255 255 / 0.54);
+  transition: transform 0.15s ease, box-shadow 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  font-size: inherit;
+}
+
+html[data-theme='dark'] .pc-premium-report {
+  background: linear-gradient(180deg, rgb(72 54 61 / 0.55), rgb(36 31 41 / 0.95));
+  border-color: rgb(248 146 157 / 0.28);
+  color: rgb(252 206 207 / 0.95);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.06),
+    0 2px 10px rgb(0 0 0 / 0.45);
+}
+
+.pc-premium-report:hover {
+  transform: translateY(-2px);
+  color: rgb(239 93 129);
+  border-color: rgb(239 157 173 / 0.55);
+  box-shadow: 0 6px 18px rgb(239 136 157 / 0.34);
+}
+
+.pc-premium-report:active {
+  transform: scale(0.95);
+}
+
+.desktop-peer-strip .add-friend-btn--strip,
+.desktop-peer-strip .add-friend-btn.pc-premium-add,
+.tc-peer-info.text-peer-strip .add-friend-btn--strip,
+.tc-peer-info.text-peer-strip .add-friend-btn.pc-premium-add {
+  height: 38px;
+  padding: 0 1rem;
+  border-radius: 999px;
+  border: none;
+  font-weight: 800;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: #fff;
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--pc-accent), #2563eb 85%, color-mix(in srgb, #2563eb 70%, #0ea5e9) 120%);
+  box-shadow:
+    0 8px 24px rgb(79 143 216 / 0.4),
+    0 2px 6px rgb(14 165 233 / 0.2),
+    inset 0 1px 0 rgb(255 255 255 / 0.35);
+  transition: transform 0.15s ease, filter 0.2s ease, box-shadow 0.22s ease;
+}
+
+.desktop-peer-strip .add-friend-btn--strip:hover:not(:disabled),
+.desktop-peer-strip .add-friend-btn.pc-premium-add:hover:not(:disabled),
+.tc-peer-info.text-peer-strip .add-friend-btn--strip:hover:not(:disabled),
+.tc-peer-info.text-peer-strip .add-friend-btn.pc-premium-add:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+  box-shadow:
+    0 12px 28px rgb(79 143 216 / 0.52),
+    0 4px 10px rgb(14 165 233 / 0.35),
+    inset 0 1px 0 rgb(255 255 255 / 0.42);
+}
+
+.desktop-peer-strip .add-friend-btn--strip:active:not(:disabled),
+.desktop-peer-strip .add-friend-btn.pc-premium-add:active:not(:disabled),
+.tc-peer-info.text-peer-strip .add-friend-btn--strip:active:not(:disabled),
+.tc-peer-info.text-peer-strip .add-friend-btn.pc-premium-add:active:not(:disabled) {
+  transform: translateY(0) scale(0.97);
+}
+
+.desktop-peer-strip .add-friend-btn--strip.sent,
+.tc-peer-info.text-peer-strip .add-friend-btn--strip.sent,
+.desktop-peer-strip .add-friend-btn.pc-premium-add.sent,
+.tc-peer-info.text-peer-strip .add-friend-btn.pc-premium-add.sent {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--pc-text-muted) 55%, transparent),
+    var(--pc-text-muted)
+  );
+  box-shadow: 0 2px 12px rgb(0 0 0 / 0.12), inset 0 1px 0 rgb(255 255 255 / 0.12);
+  color: rgb(247 247 248 / 0.94);
+}
+
+.desktop-peer-strip .add-friend-btn--strip.friends,
+.tc-peer-info.text-peer-strip .add-friend-btn--strip.friends,
+.desktop-peer-strip .add-friend-btn.pc-premium-add.friends,
+.tc-peer-info.text-peer-strip .add-friend-btn.pc-premium-add.friends {
+  background: linear-gradient(135deg, rgb(74 217 154) 0%, rgb(52 171 138) 100%);
+  box-shadow: 0 6px 22px rgb(52 171 138 / 0.4), inset 0 1px 0 rgb(255 255 255 / 0.22);
+  color: #fff;
+}

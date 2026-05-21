@@ -1,0 +1,593 @@
+/* ═══════════════════════════════════════════════════════
+   History Toggle — Premium Light Glassmorphism
+   NEW standalone system — does NOT affect sidebar
+   ═══════════════════════════════════════════════════════ */
+
+/* ── Toggle Button (floating) ── */
+.ht-toggle-btn {
+  position: fixed;
+  z-index: 8000;
+  bottom: 90px;
+  right: 18px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1.5px solid #cad8e8;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow:
+    0 4px 14px rgba(31, 47, 70, 0.08),
+    0 0 0 1px rgba(79, 143, 216, 0.1) inset;
+  color: #4f8fd8;
+  font-size: 22px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.22s cubic-bezier(.34,1.56,.64,1), box-shadow 0.22s, border-color 0.22s;
+  outline: none;
+}
+.ht-toggle-btn:hover {
+  transform: scale(1.1);
+  border-color: #4f8fd8;
+  box-shadow:
+    0 6px 20px rgba(79, 143, 216, 0.15),
+    0 0 0 1px rgba(79, 143, 216, 0.15) inset;
+}
+.ht-toggle-btn:active {
+  transform: scale(0.95);
+}
+.ht-toggle-btn .ht-toggle-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.ht-toggle-btn .ht-toggle-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* ── Backdrop ── */
+.ht-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  background: rgba(29, 41, 57, 0.24);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  pointer-events: none;
+}
+.ht-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ── Panel (Desktop: centered modal) ── */
+.ht-panel {
+  position: fixed;
+  z-index: 9001;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.92);
+  width: min(520px, 94vw);
+  max-height: 82vh;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid #e2eaf3;
+  box-shadow:
+    0 12px 32px rgba(31, 47, 70, 0.09);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s cubic-bezier(.34,1.56,.64,1);
+  overflow: hidden;
+}
+.ht-panel.open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* ── Panel Header ── */
+.ht-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 22px 14px;
+  border-bottom: 1px solid #e2eaf3;
+}
+.ht-header-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 17px;
+  font-weight: 700;
+  color: #1d2939;
+  letter-spacing: -0.3px;
+}
+.ht-title-svg {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  margin-right: 2px;
+}
+.ht-close-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid #e2eaf3;
+  background: #f1f5f9;
+  color: #526377;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.ht-close-btn:hover {
+  background: #eaf4ff;
+  border-color: #cad8e8;
+  color: #4f8fd8;
+}
+
+/* ── Tab Bar ── */
+.ht-tabs {
+  display: flex;
+  padding: 12px 22px 0;
+  gap: 4px;
+}
+.ht-tab {
+  flex: 1;
+  padding: 10px 0;
+  border: none;
+  background: transparent;
+  color: #8997a8;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  position: relative;
+  transition: color 0.2s;
+  border-radius: 10px 10px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.ht-tab:hover {
+  color: #526377;
+}
+.ht-tab.active {
+  color: #4f8fd8;
+}
+.ht-tab::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 16%;
+  right: 16%;
+  height: 2.5px;
+  border-radius: 2px;
+  background: transparent;
+  transition: background 0.25s, left 0.25s, right 0.25s;
+}
+.ht-tab.active::after {
+  background: linear-gradient(90deg, #4f8fd8, #6b5eff);
+  left: 10%;
+  right: 10%;
+}
+.ht-tab-svg {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  opacity: 0.6;
+  filter: grayscale(1) brightness(0.85);
+  transition: opacity 0.2s, filter 0.2s;
+}
+.ht-tab.active .ht-tab-svg,
+.ht-tab:hover .ht-tab-svg {
+  opacity: 1;
+  filter: none;
+}
+.ht-tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 9px;
+  background: #eaf4ff;
+  color: #4f8fd8;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 0 5px;
+}
+
+/* ── Content Area ── */
+.ht-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 16px 18px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(31, 47, 70, 0.1) transparent;
+}
+.ht-content::-webkit-scrollbar {
+  width: 5px;
+}
+.ht-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+.ht-content::-webkit-scrollbar-thumb {
+  background: rgba(31, 47, 70, 0.1);
+  border-radius: 5px;
+}
+.ht-content::-webkit-scrollbar-thumb:hover {
+  background: rgba(31, 47, 70, 0.15);
+}
+
+/* ── History Card ── */
+.ht-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #f1f5f9;
+  border: 1px solid #e2eaf3;
+  margin-bottom: 8px;
+  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+  animation: ht-cardIn 0.35s cubic-bezier(.34,1.56,.64,1) both;
+}
+.ht-card:nth-child(1) { animation-delay: 0.02s; }
+.ht-card:nth-child(2) { animation-delay: 0.05s; }
+.ht-card:nth-child(3) { animation-delay: 0.08s; }
+.ht-card:nth-child(4) { animation-delay: 0.11s; }
+.ht-card:nth-child(5) { animation-delay: 0.14s; }
+.ht-card:nth-child(6) { animation-delay: 0.17s; }
+
+@keyframes ht-cardIn {
+  from { opacity: 0; transform: translateY(8px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.ht-card:hover {
+  background: #eaf4ff;
+  border-color: #cad8e8;
+}
+
+/* Avatar */
+.ht-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4f8fd8, #6b5eff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+  border: 2px solid #eaf4ff;
+}
+.ht-avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.ht-avatar-status {
+  position: absolute;
+  bottom: 1px;
+  right: 1px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #9ca3af;
+  border: 2px solid #ffffff;
+}
+.ht-avatar-status.online {
+  background: #34c759;
+  box-shadow: 0 0 6px rgba(52, 199, 89, 0.5);
+}
+
+/* Info */
+.ht-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.ht-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #1d2939;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ht-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 5px;
+}
+.ht-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: #64748b;
+  line-height: 1.4;
+  vertical-align: middle;
+}
+.ht-meta-separator {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background-color: #cbd5e1;
+  flex-shrink: 0;
+  display: inline-block;
+}
+.ht-flag-img {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  display: inline-block;
+  vertical-align: middle;
+}
+.ht-meta-icon {
+  font-size: 11px;
+  opacity: 0.7;
+}
+.ht-gender-icon {
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-block;
+  line-height: 1;
+}
+.ht-gender-icon.male {
+  color: #3b82f6;
+}
+.ht-gender-icon.female {
+  color: #ec4899;
+}
+.ht-gender-icon.other {
+  color: #8b5cf6;
+}
+.ht-duration-icon {
+  font-size: 11px;
+  opacity: 0.7;
+  color: #4f8fd8;
+}
+.ht-meta-text {
+  font-weight: 500;
+}
+.ht-report-svg {
+  width: 13px;
+  height: 13px;
+  object-fit: contain;
+  display: inline-block;
+  vertical-align: middle;
+  filter: hue-rotate(144deg) saturate(1.8) brightness(0.9);
+  transition: transform 0.2s;
+}
+.ht-report-btn:hover .ht-report-svg {
+  transform: scale(1.15);
+}
+
+/* Card Actions */
+.ht-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex-shrink: 0;
+  align-items: flex-end;
+}
+.ht-action-btn {
+  border: none;
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s, color 0.18s, transform 0.12s, box-shadow 0.18s;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.ht-action-btn:active {
+  transform: scale(0.95);
+}
+.ht-add-btn {
+  background: #eaf4ff;
+  color: #4f8fd8;
+  border: 1px solid #cad8e8;
+}
+.ht-add-btn:hover {
+  background: #d6e8fb;
+  border-color: #9fb8dc;
+  box-shadow: 0 2px 12px rgba(79, 143, 216, 0.15);
+}
+.ht-add-btn.sent {
+  background: rgba(52, 199, 89, 0.08);
+  color: #34c759;
+  border-color: rgba(52, 199, 89, 0.2);
+  pointer-events: none;
+}
+
+.ht-report-btn {
+  background: rgba(239, 68, 68, 0.08);
+  color: #d96a72;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+.ht-report-btn:hover {
+  background: rgba(239, 68, 68, 0.15);
+  color: #c85760;
+  border-color: rgba(239, 68, 68, 0.35);
+}
+
+/* ── Empty State ── */
+.ht-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 20px;
+  text-align: center;
+  animation: ht-cardIn 0.4s ease both;
+}
+.ht-empty-icon {
+  font-size: 48px;
+  margin-bottom: 14px;
+  opacity: 0.4;
+}
+.ht-empty-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #526377;
+  margin-bottom: 6px;
+}
+.ht-empty-desc {
+  font-size: 12px;
+  color: #8997a8;
+  max-width: 240px;
+  line-height: 1.5;
+}
+
+/* ── Loading Spinner ── */
+.ht-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48px 20px;
+  gap: 14px;
+}
+.ht-spinner {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 3px solid #e2eaf3;
+  border-top-color: #4f8fd8;
+  animation: ht-spin 0.7s linear infinite;
+}
+@keyframes ht-spin {
+  to { transform: rotate(360deg); }
+}
+.ht-loading-text {
+  font-size: 12px;
+  color: #8997a8;
+}
+
+/* ═══════════════════════════════════════════════════════
+   MOBILE — Fullscreen bottom sheet
+   ═══════════════════════════════════════════════════════ */
+@media (max-width: 767px) {
+  .ht-toggle-btn {
+    bottom: 72px;
+    right: 14px;
+    width: 46px;
+    height: 46px;
+  }
+  .ht-toggle-btn .ht-toggle-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .ht-panel {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    transform: translateY(100%);
+    width: 100%;
+    max-height: 92vh;
+    border-radius: 22px 22px 0 0;
+    transition: opacity 0.3s ease, transform 0.35s cubic-bezier(.22,1,.36,1);
+  }
+  .ht-panel.open {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  /* Pull handle */
+  .ht-panel::before {
+    content: '';
+    display: block;
+    width: 36px;
+    height: 4px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.15);
+    margin: 10px auto 0;
+  }
+
+  .ht-header {
+    padding: 12px 18px 10px;
+  }
+  .ht-header-title {
+    font-size: 15px;
+  }
+  .ht-tabs {
+    padding: 8px 14px 0;
+  }
+  .ht-content {
+    padding: 10px 12px 24px;
+    max-height: calc(92vh - 140px);
+  }
+  .ht-card {
+    padding: 10px 12px;
+    gap: 10px;
+  }
+  .ht-avatar {
+    width: 38px;
+    height: 38px;
+    font-size: 15px;
+  }
+  .ht-name {
+    font-size: 12.5px;
+  }
+  .ht-meta-item {
+    font-size: 10px;
+    gap: 4px;
+  }
+  .ht-action-btn {
+    padding: 4px 8px;
+    font-size: 10px;
+  }
+  .ht-actions {
+    gap: 4px;
+  }
+}
+
+/* ── Ensure toggle doesn't overlap with existing nav on video page ── */
+body.chat-panel-off .ht-toggle-btn {
+  bottom: 90px;
+}
+
+/* Video page specific: move above bottom nav */
+.video-chat-shell ~ .ht-toggle-btn,
+.video-chat-shell .ht-toggle-btn {
+  bottom: 90px;
+}
+@media (max-width: 767px) {
+  .video-chat-shell ~ .ht-toggle-btn,
+  .video-chat-shell .ht-toggle-btn {
+    bottom: 72px;
+  }
+}

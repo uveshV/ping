@@ -1,0 +1,834 @@
+/* ═══════════════════════════════════════════════════════════
+   PingChat Friends System — friends.css
+   Modern Messenger/Discord-inspired social UI
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Layout Shell ───────────────────────────────────────── */
+.fr-shell {
+  display: flex;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--pc-bg);
+}
+
+.fr-sidebar {
+  width: 360px;
+  min-width: 320px;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--pc-border);
+  background: var(--pc-surface);
+  overflow: hidden;
+}
+
+.fr-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--pc-bg);
+  overflow: hidden;
+}
+
+/* ── Header ─────────────────────────────────────────────── */
+.fr-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0 1.25rem;
+  min-height: 64px;
+  border-bottom: 1px solid var(--pc-border);
+  background: var(--pc-surface);
+}
+
+.fr-header .pc-logo { font-size: 1.2rem; gap: 0.5rem; }
+.fr-header .pc-logo-icon { width: 32px; height: 32px; font-size: 0.9rem; }
+
+.fr-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+/* ── Notification Bell ──────────────────────────────────── */
+.fr-notif-btn {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: var(--pc-r-sm);
+  background: transparent;
+  font-size: 1.25rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.fr-notif-btn:hover { background: var(--pc-surface-alt); }
+
+.fr-notif-badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 99px;
+  background: var(--pc-danger);
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: pc-scaleIn 0.3s var(--pc-ease);
+}
+
+.fr-notif-badge:empty,
+.fr-notif-badge[data-count="0"] { display: none; }
+
+/* ── Tab Navigation ─────────────────────────────────────── */
+.fr-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--pc-border);
+  background: var(--pc-surface);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.fr-tabs::-webkit-scrollbar { display: none; }
+
+.fr-tab {
+  flex: 1;
+  min-width: 0;
+  padding: 0.875rem 0.5rem;
+  border: none;
+  background: transparent;
+  color: var(--pc-text-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  position: relative;
+  transition: color 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.fr-tab:hover { color: var(--pc-text); }
+
+.fr-tab.active {
+  color: var(--pc-accent);
+}
+
+.fr-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 20%;
+  right: 20%;
+  height: 2.5px;
+  border-radius: 2px 2px 0 0;
+  background: var(--pc-accent);
+}
+
+.fr-tab-badge {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 99px;
+  background: var(--pc-danger);
+  color: #fff;
+  font-size: 0.6rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fr-tab-badge:empty { display: none; }
+
+/* ── Search Bar ─────────────────────────────────────────── */
+.fr-search {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--pc-border);
+}
+
+.fr-search-input {
+  width: 100%;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--pc-border);
+  border-radius: var(--pc-r-pill);
+  background: var(--pc-surface-alt);
+  color: var(--pc-text);
+  font-size: 0.85rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.fr-search-input:focus {
+  border-color: var(--pc-accent);
+  box-shadow: 0 0 0 3px var(--pc-accent-glow);
+}
+
+.fr-search-input::placeholder { color: var(--pc-text-muted); }
+
+/* ── Panel Content ──────────────────────────────────────── */
+.fr-panel {
+  display: none;
+  flex-direction: column;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.fr-panel.active { display: flex; }
+
+.fr-list {
+  padding: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* ── Friend/Request Card ────────────────────────────────── */
+.fr-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--pc-r-sm);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.fr-card:hover { background: var(--pc-surface-alt); }
+.fr-card.active { background: var(--pc-accent-soft); }
+
+.fr-avatar {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--pc-surface-alt);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--pc-accent);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.fr-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.fr-avatar-status {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--pc-surface);
+  background: var(--pc-text-muted);
+}
+
+.fr-avatar-status.online { background: var(--pc-ok); }
+
+.fr-card-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.fr-card-name {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--pc-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fr-card-meta {
+  font-size: 0.75rem;
+  color: var(--pc-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.fr-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.fr-card-btn {
+  padding: 0.35rem 0.75rem;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.fr-card-btn--accept {
+  background: var(--pc-accent);
+  color: #fff;
+}
+
+.fr-card-btn--accept:hover { filter: brightness(1.1); }
+
+.fr-card-btn--reject {
+  background: var(--pc-surface-alt);
+  color: var(--pc-text-muted);
+}
+
+.fr-card-btn--reject:hover {
+  background: rgba(217,106,114,0.12);
+  color: var(--pc-danger);
+}
+
+.fr-card-btn--chat {
+  background: var(--pc-accent-soft);
+  color: var(--pc-accent);
+}
+
+.fr-card-btn--chat:hover { background: var(--pc-accent); color: #fff; }
+
+.fr-card-btn--remove {
+  background: transparent;
+  color: var(--pc-text-muted);
+  padding: 0.35rem 0.5rem;
+}
+
+.fr-card-btn--remove:hover { color: var(--pc-danger); }
+
+.fr-card-btn--add {
+  background: var(--pc-accent);
+  color: #fff;
+}
+
+.fr-card-btn--add:hover { filter: brightness(1.1); }
+
+.fr-card-unread {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 99px;
+  background: var(--pc-accent);
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fr-card-time {
+  font-size: 0.7rem;
+  color: var(--pc-text-muted);
+  white-space: nowrap;
+}
+
+/* ── Empty State ────────────────────────────────────────── */
+.fr-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 2rem;
+  text-align: center;
+  flex: 1;
+}
+
+.fr-empty-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  opacity: 0.5;
+}
+
+.fr-empty-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--pc-text);
+  margin-bottom: 0.25rem;
+}
+
+.fr-empty-desc {
+  font-size: 0.85rem;
+  color: var(--pc-text-muted);
+  max-width: 280px;
+}
+
+/* ── Chat Panel (Right side) ────────────────────────────── */
+.fr-chat-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  padding: 2rem;
+  text-align: center;
+}
+
+.fr-chat-empty-icon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  opacity: 0.3;
+}
+
+.fr-chat-empty-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--pc-text);
+  margin-bottom: 0.5rem;
+}
+
+.fr-chat-empty-desc {
+  font-size: 0.9rem;
+  color: var(--pc-text-muted);
+  max-width: 320px;
+}
+
+/* ── Chat Header ────────────────────────────────────────── */
+.fr-chat-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1.25rem;
+  border-bottom: 1px solid var(--pc-border);
+  background: var(--pc-surface);
+  min-height: 60px;
+}
+
+.fr-chat-header .fr-avatar { width: 36px; height: 36px; font-size: 0.85rem; }
+.fr-chat-header .fr-avatar-status { width: 10px; height: 10px; }
+
+.fr-chat-header-info { flex: 1; min-width: 0; }
+
+.fr-chat-header-name {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--pc-text);
+}
+
+.fr-chat-header-status {
+  font-size: 0.75rem;
+  color: var(--pc-text-muted);
+}
+
+.fr-chat-header-status.online { color: var(--pc-ok); }
+
+.fr-chat-back {
+  display: none;
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  font-size: 1.25rem;
+  cursor: pointer;
+  color: var(--pc-text-secondary);
+  border-radius: var(--pc-r-sm);
+}
+
+.fr-chat-back:hover { background: var(--pc-surface-alt); }
+
+/* ── Chat Messages ──────────────────────────────────────── */
+.fr-chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.fr-msg {
+  display: flex;
+  flex-direction: column;
+  max-width: 75%;
+  animation: pc-fadeUp 0.2s var(--pc-ease);
+}
+
+.fr-msg--own { align-self: flex-end; }
+.fr-msg--other { align-self: flex-start; }
+
+.fr-msg-bubble {
+  padding: 0.6rem 1rem;
+  border-radius: 16px;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+.fr-msg--own .fr-msg-bubble {
+  background: var(--pc-accent);
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+
+.fr-msg--other .fr-msg-bubble {
+  background: var(--pc-surface-alt);
+  color: var(--pc-text);
+  border-bottom-left-radius: 4px;
+}
+
+.fr-msg-time {
+  font-size: 0.65rem;
+  color: var(--pc-text-muted);
+  margin-top: 2px;
+  padding: 0 4px;
+}
+
+.fr-msg--own .fr-msg-time { text-align: right; }
+
+.fr-msg-read {
+  font-size: 0.6rem;
+  color: var(--pc-accent);
+}
+
+.fr-msg-date {
+  text-align: center;
+  padding: 0.75rem 0;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--pc-text-muted);
+}
+
+.fr-typing {
+  font-size: 0.75rem;
+  color: var(--pc-text-muted);
+  padding: 0.25rem 1.25rem;
+  font-style: italic;
+  display: none;
+}
+
+.fr-typing.visible { display: block; }
+
+/* ── Chat Input ─────────────────────────────────────────── */
+.fr-chat-input {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--pc-border);
+  background: var(--pc-surface);
+}
+
+.fr-chat-input input {
+  flex: 1;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--pc-border);
+  border-radius: var(--pc-r-pill);
+  background: var(--pc-surface-alt);
+  color: var(--pc-text);
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.fr-chat-input input:focus { border-color: var(--pc-accent); }
+.fr-chat-input input::placeholder { color: var(--pc-text-muted); }
+
+.fr-chat-send {
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: var(--pc-accent);
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s, filter 0.15s;
+  flex-shrink: 0;
+}
+
+.fr-chat-send:hover { transform: scale(1.05); filter: brightness(1.1); }
+.fr-chat-send:active { transform: scale(0.95); }
+
+/* ── Notification Panel ─────────────────────────────────── */
+.fr-notif-panel {
+  position: fixed;
+  top: 64px;
+  right: 1rem;
+  width: 360px;
+  max-height: 480px;
+  background: var(--pc-surface);
+  border: 1px solid var(--pc-border);
+  border-radius: var(--pc-r-lg);
+  box-shadow: var(--pc-shadow-lg);
+  z-index: 200;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  animation: pc-slideDown 0.2s var(--pc-ease);
+}
+
+.fr-notif-panel.open { display: flex; }
+
+.fr-notif-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--pc-border);
+}
+
+.fr-notif-panel-header h3 {
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.fr-notif-mark-read {
+  border: none;
+  background: none;
+  color: var(--pc-accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.fr-notif-list {
+  overflow-y: auto;
+  flex: 1;
+  max-height: 380px;
+}
+
+.fr-notif-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.875rem 1.25rem;
+  border-bottom: 1px solid var(--pc-border);
+  transition: background 0.15s;
+}
+
+.fr-notif-item:hover { background: var(--pc-surface-alt); }
+.fr-notif-item.unread { background: var(--pc-accent-soft); }
+
+.fr-notif-item .fr-avatar { width: 36px; height: 36px; font-size: 0.85rem; }
+
+.fr-notif-content { flex: 1; min-width: 0; }
+
+.fr-notif-text {
+  font-size: 0.8rem;
+  color: var(--pc-text);
+  line-height: 1.4;
+}
+
+.fr-notif-time {
+  font-size: 0.7rem;
+  color: var(--pc-text-muted);
+  margin-top: 2px;
+}
+
+/* ── History Card ───────────────────────────────────────── */
+.fr-history-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--pc-r-sm);
+  transition: background 0.15s;
+}
+
+.fr-history-card:hover { background: var(--pc-surface-alt); }
+
+.fr-history-preview {
+  flex: 1;
+  min-width: 0;
+}
+
+.fr-history-name {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--pc-text);
+}
+
+.fr-history-msg {
+  font-size: 0.75rem;
+  color: var(--pc-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fr-history-time {
+  font-size: 0.65rem;
+  color: var(--pc-text-muted);
+  white-space: nowrap;
+}
+
+.fr-history-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.fr-history-status {
+  font-size: 0.65rem;
+  color: var(--pc-text-muted);
+}
+
+.fr-history-status.online { color: var(--pc-ok); }
+
+.fr-card-btn.sent {
+  background: var(--pc-surface-alt);
+  color: var(--pc-text-muted);
+}
+
+/* ── Toast / Snackbar ───────────────────────────────────── */
+.fr-toast {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--pc-r-sm);
+  background: var(--pc-text);
+  color: var(--pc-bg);
+  font-size: 0.85rem;
+  font-weight: 600;
+  z-index: 9999;
+  opacity: 0;
+  transition: all 0.3s var(--pc-ease);
+  pointer-events: none;
+}
+
+.fr-toast.visible {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+.fr-toast.error { background: var(--pc-danger); color: #fff; }
+.fr-toast.success { background: var(--pc-ok); color: #fff; }
+
+/* ── Add Friend Button (for chat/video pages) ───────────── */
+.add-friend-btn {
+  padding: 0.35rem 0.75rem;
+  border: none;
+  border-radius: 6px;
+  background: var(--pc-accent);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+
+.add-friend-btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+.add-friend-btn:active { transform: translateY(0) scale(0.97); }
+.add-friend-btn:disabled { opacity: 0.5; cursor: default; transform: none; filter: none; }
+.add-friend-btn.sent { background: var(--pc-surface-alt); color: var(--pc-text-muted); }
+.add-friend-btn.friends { background: var(--pc-ok); color: #fff; }
+
+/* ── Mobile Responsive ──────────────────────────────────── */
+@media (max-width: 768px) {
+  .fr-shell { flex-direction: column; }
+
+  .fr-sidebar {
+    width: 100%;
+    min-width: 0;
+    border-right: none;
+    flex: 1;
+    transition: transform 0.3s var(--pc-ease);
+  }
+
+  .fr-main {
+    position: fixed;
+    inset: 0;
+    z-index: 150;
+    transform: translateX(100%);
+    transition: transform 0.3s var(--pc-ease);
+  }
+
+  .fr-main.open { transform: translateX(0); }
+  .fr-chat-back { display: flex; align-items: center; justify-content: center; }
+
+  .fr-notif-panel {
+    right: 0.5rem;
+    left: 0.5rem;
+    width: auto;
+    top: 56px;
+  }
+
+  .fr-chat-header { min-height: 56px; }
+  .fr-header { min-height: 56px; padding: 0 1rem; }
+}
+
+/* ── Desktop refinements ────────────────────────────────── */
+@media (min-width: 769px) {
+  .fr-sidebar { max-width: 400px; }
+
+  .fr-msg {
+    max-width: 55%;
+  }
+}
+
+/* ── Notification bell for other pages ──────────────────── */
+.pc-social-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.pc-social-btn {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+  color: var(--pc-text-secondary);
+}
+
+.pc-social-btn:hover { background: var(--pc-surface-alt); }
+
+.pc-social-badge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 99px;
+  background: var(--pc-danger);
+  color: #fff;
+  font-size: 0.6rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: pc-scaleIn 0.3s var(--pc-ease);
+}
+
+.pc-social-badge:empty,
+.pc-social-badge[data-count="0"] { display: none; }

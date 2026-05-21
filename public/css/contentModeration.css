@@ -1,0 +1,297 @@
+/* =============================================
+   Moderation System — Premium UI Styles
+   =============================================
+   Floating badges, blur overlays, and toasts
+   for the realtime video moderation system.
+   ============================================= */
+
+/* ── Moderation Blur (applied to #video-peer) ────────── */
+
+#video-peer.mod-blur-active {
+  filter: blur(24px) brightness(0.4) saturate(0.2);
+  transition: filter 0.4s ease-out;
+}
+
+#video-peer.mod-blur-active.blur-preview {
+  /* When both blur-preview and mod-blur are active,
+     moderation blur takes priority */
+  filter: blur(24px) brightness(0.4) saturate(0.2);
+}
+
+/* ── Floating Status Badge ───────────────────────────── */
+
+.mod-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px 6px 10px;
+  border-radius: 20px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.mod-badge--hidden {
+  opacity: 0;
+  transform: translateY(-8px);
+  pointer-events: none;
+}
+
+.mod-badge__icon {
+  font-size: 14px;
+  line-height: 1;
+}
+
+.mod-badge__text {
+  letter-spacing: 0.01em;
+}
+
+/* ── Badge Variants ──────────────────────────────────── */
+
+.mod-badge--ok {
+  background: rgba(16, 185, 129, 0.22);
+  color: #6ee7b7;
+  border-color: rgba(16, 185, 129, 0.25);
+}
+
+.mod-badge--warn {
+  background: rgba(245, 158, 11, 0.22);
+  color: #fcd34d;
+  border-color: rgba(245, 158, 11, 0.25);
+}
+
+.mod-badge--error {
+  background: rgba(239, 68, 68, 0.26);
+  color: #fca5a5;
+  border-color: rgba(239, 68, 68, 0.28);
+  animation: modBadgePulse 2.2s ease-in-out infinite;
+}
+
+.mod-badge--info {
+  background: rgba(99, 102, 241, 0.2);
+  color: #c7d2fe;
+  border-color: rgba(99, 102, 241, 0.22);
+}
+
+.mod-badge--muted {
+  background: rgba(100, 116, 139, 0.2);
+  color: #94a3b8;
+  border-color: rgba(100, 116, 139, 0.2);
+}
+
+@keyframes modBadgePulse {
+  0%, 100% { box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3); }
+  50%      { box-shadow: 0 4px 20px rgba(239, 68, 68, 0.25); }
+}
+
+/* ── Toast Notification ──────────────────────────────── */
+
+.mod-toast {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  z-index: 10000;
+  transform: translateX(-50%) translateY(-120%);
+  padding: 10px 22px;
+  border-radius: 12px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  pointer-events: none;
+  background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #1e1b4b 100%);
+  color: #e0e7ff;
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  box-shadow:
+    0 8px 28px rgba(99, 102, 241, 0.2),
+    0 0 0 1px rgba(139, 92, 246, 0.08) inset;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  opacity: 0;
+  transition:
+    transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.3s ease;
+  will-change: transform, opacity;
+}
+
+.mod-toast--visible {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+.mod-toast--hidden {
+  transform: translateX(-50%) translateY(-120%);
+  opacity: 0;
+}
+
+/* Subtle shimmer border */
+.mod-toast::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 13px;
+  background: linear-gradient(
+    135deg,
+    transparent 40%,
+    rgba(139, 92, 246, 0.25) 50%,
+    transparent 60%
+  );
+  background-size: 200% 200%;
+  animation: modToastShimmer 2.5s ease-in-out infinite;
+  z-index: -1;
+  pointer-events: none;
+}
+
+@keyframes modToastShimmer {
+  0%   { background-position: 200% 200%; }
+  100% { background-position: -200% -200%; }
+}
+
+/* ── Mobile Responsive ───────────────────────────────── */
+
+@media (max-width: 767px) {
+  .mod-badge {
+    top: 62px;       /* below mobile topbar */
+    left: 8px;
+    font-size: 11px;
+    padding: 5px 10px 5px 8px;
+    gap: 4px;
+  }
+
+  .mod-badge__icon {
+    font-size: 12px;
+  }
+
+  .mod-toast {
+    top: 12px;
+    font-size: 12px;
+    padding: 8px 16px;
+    border-radius: 10px;
+    max-width: calc(100vw - 32px);
+    white-space: normal;
+    text-align: center;
+  }
+}
+
+/* ── Desktop — badge inside smaller video pane ───────── */
+
+@media (min-width: 768px) {
+  .mod-badge {
+    top: 8px;
+    left: 8px;
+    font-size: 11px;
+    padding: 5px 12px 5px 8px;
+  }
+}
+
+/* =============================================
+   Local NSFW Monitor — Self preview warnings
+   =============================================
+   Shown ONLY inside #self (local camera preview).
+   Never appears on #peer (stranger side).
+   ============================================= */
+
+/* ── Local NSFW Blur (applied to #video-self) ─────────── */
+
+#video-self.local-nsfw-blur {
+  filter: blur(18px) brightness(0.5) saturate(0.2);
+  transition: filter 0.4s ease-out;
+}
+
+/* ── Local NSFW Badge (inside #self container) ────────── */
+
+.local-nsfw-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px 4px 7px;
+  border-radius: 14px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.local-nsfw-badge--hidden {
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+}
+
+.local-nsfw-badge__icon {
+  font-size: 11px;
+  line-height: 1;
+}
+
+.local-nsfw-badge__text {
+  letter-spacing: 0.01em;
+}
+
+/* ── Local Badge Variants ─────────────────────────────── */
+
+.local-nsfw-badge--ok {
+  background: rgba(16, 185, 129, 0.22);
+  color: #6ee7b7;
+  border-color: rgba(16, 185, 129, 0.25);
+}
+
+.local-nsfw-badge--error {
+  background: rgba(239, 68, 68, 0.26);
+  color: #fca5a5;
+  border-color: rgba(239, 68, 68, 0.28);
+  animation: localNsfwPulse 2.2s ease-in-out infinite;
+}
+
+@keyframes localNsfwPulse {
+  0%, 100% { box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3); }
+  50%      { box-shadow: 0 2px 14px rgba(239, 68, 68, 0.3); }
+}
+
+/* ── Mobile: adjust for smaller self-preview ──────────── */
+
+@media (max-width: 767px) {
+  .local-nsfw-badge {
+    top: 6px;
+    left: 6px;
+    font-size: 9px;
+    padding: 3px 8px 3px 6px;
+    gap: 3px;
+    border-radius: 10px;
+  }
+
+  .local-nsfw-badge__icon {
+    font-size: 10px;
+  }
+}

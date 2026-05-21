@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <title>Friends — PingChat</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="description" content="Manage your PingChat friends, chat privately, and view your chat history." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png" />
+  <link href="css/pingchat-ui.css" rel="stylesheet" />
+  <link href="css/friends.css" rel="stylesheet" />
+</head>
+<body>
+  <div id="fr-app" class="fr-shell">
+
+    <!-- ═══ Sidebar ═══ -->
+    <div class="fr-sidebar">
+
+      <!-- Header -->
+      <div class="fr-header">
+        <a class="pc-logo" href="/" aria-label="PingChat home">
+          <span class="pc-logo-icon">P</span>
+          <span>PingChat</span>
+        </a>
+        <div class="fr-header-actions">
+          <button id="fr-notif-btn" class="fr-notif-btn" type="button" title="Notifications" aria-label="Notifications">
+            🔔
+            <span id="fr-notif-badge" class="fr-notif-badge" data-count="0"></span>
+          </button>
+          <a href="/dashboard" class="pc-social-btn" title="Profile">👤</a>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="fr-tabs" id="fr-tabs">
+        <button class="fr-tab active" data-tab="friends">
+          👥 Friends
+        </button>
+        <button class="fr-tab" data-tab="requests">
+          📩 Requests
+          <span id="fr-req-badge" class="fr-tab-badge"></span>
+        </button>
+        <button class="fr-tab" data-tab="messages">
+          💬 Messages
+          <span id="fr-msg-badge" class="fr-tab-badge"></span>
+        </button>
+        <button class="fr-tab" data-tab="text-history">
+          📝 Text
+        </button>
+        <button class="fr-tab" data-tab="video-history">
+          🎥 Video
+        </button>
+      </div>
+
+      <!-- Search -->
+      <div class="fr-search">
+        <input id="fr-search" class="fr-search-input" type="text" placeholder="Search friends..." autocomplete="off" />
+      </div>
+
+      <!-- ═══ Friends Panel ═══ -->
+      <div id="panel-friends" class="fr-panel active">
+        <div id="friends-list" class="fr-list"></div>
+        <div id="friends-empty" class="fr-empty" style="display:none;">
+          <div class="fr-empty-icon">👥</div>
+          <div class="fr-empty-title">No friends yet</div>
+          <div class="fr-empty-desc">Start chatting with strangers and add them as friends!</div>
+        </div>
+      </div>
+
+      <!-- ═══ Requests Panel ═══ -->
+      <div id="panel-requests" class="fr-panel">
+        <!-- Sub-tabs -->
+        <div class="fr-tabs" id="fr-req-subtabs" style="border-bottom:1px solid var(--pc-border);min-height:0;">
+          <button class="fr-tab active" data-subtab="received" style="padding:0.6rem 0.5rem;font-size:0.75rem;">Received</button>
+          <button class="fr-tab" data-subtab="sent" style="padding:0.6rem 0.5rem;font-size:0.75rem;">Sent</button>
+        </div>
+        <div id="requests-received" class="fr-list"></div>
+        <div id="requests-sent" class="fr-list" style="display:none;"></div>
+        <div id="requests-empty" class="fr-empty" style="display:none;">
+          <div class="fr-empty-icon">📩</div>
+          <div class="fr-empty-title">No requests</div>
+          <div class="fr-empty-desc">Friend requests you receive or send will appear here.</div>
+        </div>
+      </div>
+
+      <!-- ═══ Messages Panel ═══ -->
+      <div id="panel-messages" class="fr-panel">
+        <div id="conversations-list" class="fr-list"></div>
+        <div id="conversations-empty" class="fr-empty" style="display:none;">
+          <div class="fr-empty-icon">💬</div>
+          <div class="fr-empty-title">No conversations</div>
+          <div class="fr-empty-desc">Start a chat with a friend to see your conversations here.</div>
+        </div>
+      </div>
+
+      <!-- ═══ Text History Panel ═══ -->
+      <div id="panel-text-history" class="fr-panel">
+        <div id="text-history-list" class="fr-list"></div>
+        <div id="text-history-empty" class="fr-empty" style="display:none;">
+          <div class="fr-empty-icon">📝</div>
+          <div class="fr-empty-title">No text chats yet</div>
+          <div class="fr-empty-desc">Your recent stranger text chats will appear here.</div>
+        </div>
+      </div>
+
+      <!-- ═══ Video History Panel ═══ -->
+      <div id="panel-video-history" class="fr-panel">
+        <div id="video-history-list" class="fr-list"></div>
+        <div id="video-history-empty" class="fr-empty" style="display:none;">
+          <div class="fr-empty-icon">🎥</div>
+          <div class="fr-empty-title">No video chats yet</div>
+          <div class="fr-empty-desc">Your recent stranger video chats will appear here.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ Chat Main Panel ═══ -->
+    <div id="fr-main" class="fr-main">
+      <!-- Empty state (no chat selected) -->
+      <div id="fr-chat-empty" class="fr-chat-empty">
+        <div class="fr-chat-empty-icon">💬</div>
+        <div class="fr-chat-empty-title">Select a conversation</div>
+        <div class="fr-chat-empty-desc">Choose a friend from the list to start a private conversation.</div>
+      </div>
+
+      <!-- Active chat -->
+      <div id="fr-chat-active" style="display:none;flex-direction:column;height:100%;">
+        <div class="fr-chat-header">
+          <button id="fr-chat-back" class="fr-chat-back" type="button" aria-label="Back">‹</button>
+          <div class="fr-avatar" id="fr-chat-avatar">
+            <span class="fr-avatar-status" id="fr-chat-status-dot"></span>
+          </div>
+          <div class="fr-chat-header-info">
+            <div class="fr-chat-header-name" id="fr-chat-name">Friend</div>
+            <div class="fr-chat-header-status" id="fr-chat-status">Offline</div>
+          </div>
+          <button id="fr-chat-remove" class="fr-card-btn fr-card-btn--remove" title="Remove friend">✕</button>
+        </div>
+
+        <div class="fr-chat-messages" id="fr-chat-messages"></div>
+        <div class="fr-typing" id="fr-chat-typing">typing...</div>
+
+        <div class="fr-chat-input">
+          <input id="fr-chat-msg" type="text" placeholder="Type a message..." autocomplete="off" />
+          <button id="fr-chat-send" class="fr-chat-send" type="button" aria-label="Send">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ Notification Panel ═══ -->
+    <div id="fr-notif-panel" class="fr-notif-panel">
+      <div class="fr-notif-panel-header">
+        <h3>Notifications</h3>
+        <button id="fr-notif-mark-all" class="fr-notif-mark-read">Mark all read</button>
+      </div>
+      <div id="fr-notif-list" class="fr-notif-list"></div>
+    </div>
+
+    <!-- Toast -->
+    <div id="fr-toast" class="fr-toast"></div>
+  </div>
+
+  <script>
+    // Auth check
+    (function() {
+      const sessionId = localStorage.getItem('sessionId') || sessionStorage.getItem('sessionId');
+      if (!sessionId) {
+        window.location.href = '/login?' + new URLSearchParams({ redirect: '/friends' });
+      }
+    })();
+  </script>
+  <script src="./js/pingchat-ui.js"></script>
+  <script src="./js/friends-history.js"></script>
+  <script defer src="./js/friends.js" type="module"></script>
+</body>
+</html>
